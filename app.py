@@ -141,12 +141,11 @@ res_col1, res_col2, res_col3, res_col4 = st.columns(4)
 
 def custom_metric(title, value, unit=""):
     st.markdown(f"""
-        <div style="background-color: rgba(128, 128, 128, 0.1); padding: 15px; border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.2); border-left: 4px solid #d32f2f; border-left-width: 4px; color: inherit;">
+        <div style="background-color: rgba(128, 128, 128, 0.1); padding: 15px; border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.2); border-left: 4px solid #a30106; border-left-width: 4px; color: inherit;">
             <p style="margin: 0; font-size: 12px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px;">{title}</p>
             <p style="margin: 5px 0 0 0; font-size: 24px; font-weight: 600;">{value} <span style="font-size: 14px; font-weight: 400; opacity: 0.8;">{unit}</span></p>
         </div>
     """, unsafe_allow_html=True)
-
 
 with res_col1:
     custom_metric("Скорость детонации", f"{D:.2f}", "км/с")
@@ -188,7 +187,7 @@ fig.update_xaxes(
     tickfont=dict(size=13)
 )
 
-fig.update_traces(line_color='#EF4444', line_width=3)
+fig.update_traces(line_color='#a30106', line_width=3)
 
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
 
