@@ -122,25 +122,27 @@ with res_col4:
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# --- ГРАФИК ---
+# --- ГРАФИК (АДАПТИВНЫЙ) ---
 Rs = np.linspace(1, 200, 200)
 dps = [sadovsky_dp_kpa(r, q) for r in Rs]
 chart_data = pd.DataFrame({"Расстояние, м": Rs, "ΔP, кПа": dps})
 
 fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=True)
+
+# Самая важная настройка: template="streamlit" делает цвета адаптивными!
 fig.update_layout(
-    title=dict(text="Зависимость избыточного давления от расстояния", font=dict(size=16, color="#1E293B")),
-    plot_bgcolor="white",
-    paper_bgcolor="white",
-    xaxis=dict(showgrid=True, gridcolor='#E2E8F0', title="Расстояние, м", linecolor='#CBD5E1'),
-    yaxis=dict(showgrid=True, gridcolor='#E2E8F0', title="Избыточное давление, кПа (лог. шкала)", linecolor='#CBD5E1'),
+    title="Зависимость избыточного давления от расстояния",
+    template="streamlit",
+    xaxis_title="Расстояние, м",
+    yaxis_title="Избыточное давление, кПа (лог. шкала)",
     margin=dict(l=40, r=40, t=50, b=40),
     height=400
 )
-fig.update_traces(line_color='#0F172A', line_width=2)
+
+# Делаем линию ярко-красной, чтобы она контрастировала с любым фоном
+fig.update_traces(line_color='#EF4444', line_width=3)
 
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
-st.markdown("<br>", unsafe_allow_html=True)
 
 # --- БЛОК ЭКСПОРТА PDF ---
 if st.button("Сформировать инженерный отчет (PDF)"):
