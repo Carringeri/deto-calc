@@ -150,7 +150,7 @@ def custom_metric(title, value, unit=""):
 with res_col1:
     custom_metric("Скорость детонации", f"{D:.2f}", "км/с")
 with res_col2:
-    custom_metric("Давление Ч-Ж", f"{P:.0f}", "кбар")
+    custom_metric("Давление Чепмена - Жуге", f"{P:.0f}", "кбар")
 with res_col3:
     custom_metric("Тротиловый эквивалент", f"{q:.1f}", "кг")
 with res_col4:
@@ -236,7 +236,7 @@ if st.button("Сформировать инженерный отчет (PDF)"):
 
     c.drawString(40, height - 240, "2. РЕЗУЛЬТАТЫ РАСЧЕТА:")
     c.drawString(50, height - 265, f"• Скорость детонации: {D:.2f} км/с")
-    c.drawString(50, height - 285, f"• Давление Ч-Ж: {P:.0f} кбар")
+    c.drawString(50, height - 285, f"• Давление Чепмена - Жуге: {P:.0f} кбар")
     c.drawString(50, height - 305, f"• Тротиловый эквивалент: {q:.1f} кг")
 
     # --- РАМКА ГЛАВНОГО РЕЗУЛЬТАТА (ТЕМНО-СЕРАЯ) ---
