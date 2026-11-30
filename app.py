@@ -1,3 +1,4 @@
+import matplotlib.ticker as ticker
 import base64
 import os
 import numpy as np
@@ -201,21 +202,26 @@ if st.button("Сформировать инженерный отчет (PDF)"):
         font_name = 'Helvetica'
 
     # Строим график для PDF (с логарифмической шкалой)
+    # Строим график для PDF (с логарифмической шкалой)
     fig_pdf, ax = plt.subplots(figsize=(8, 4))
     ax.plot(Rs, dps, color='#0F172A', linewidth=2)
 
-    # ВКЛЮЧАЕМ ЛОГАРИФМИЧЕСКУЮ ШКАЛУ
     ax.set_yscale('log')
-
-    # Ограничиваем ось Y, чтобы не было слишком больших пиков (например, от 1 до 10000 кПа)
     ax.set_ylim(1, max(dps) * 2)
 
     ax.set_title("Зависимость избыточного давления от расстояния", fontname=font_name, fontsize=12)
     ax.set_xlabel("Расстояние, м", fontname=font_name, fontsize=10)
     ax.set_ylabel("Избыточное давление, кПа (лог. шкала)", fontname=font_name, fontsize=10)
 
-    # Сетка для логарифмической шкалы
-    ax.grid(True, which="both", linestyle='--', alpha=0.5)
+    # --- НАСТРОЙКА ОСЕЙ И СЕТКИ ---
+    # Заставляем ось Y показывать только основные значения (10^0, 10^1, 10^2 и т.д.)
+    ax.yaxis.set_major_locator(ticker.LogLocator(base=10.0, numticks=10))
+    # Полностью убираем мелкие деления (тики)
+    ax.yaxis.set_minor_locator(ticker.NullLocator())
+
+    # Включаем сетку ТОЛЬКО для основных линий, мелкую сетку отключаем
+    ax.grid(True, which="major", linestyle='--', alpha=0.5)
+    ax.grid(False, which="minor")
 
     img_buf = io.BytesIO()
     plt.savefig(img_buf, format='png', dpi=150, bbox_inches='tight')
