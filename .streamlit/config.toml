@@ -4,3 +4,8 @@ backgroundColor = "#F8FAFC"  # Легкий серый (как у Apple или N
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#0F172A"
 font = "sans serif"
+[client]
+toolbarMode = "minimal"
+
+[ui]
+hideTopBar = true
