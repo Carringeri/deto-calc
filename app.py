@@ -233,6 +233,10 @@ st.markdown("""
 
 # --- БЛОК ЭКСПОРТА PDF ---
 if st.button("Сформировать инженерный отчет (PDF)"):
+    import datetime
+    from reportlab.lib import colors
+    from reportlab.lib.units import mm
+
     try:
         font_path = matplotlib.get_data_path() + '/fonts/ttf/DejaVuSans.ttf'
         pdfmetrics.registerFont(TTFont('DejaVu', font_path))
@@ -240,9 +244,9 @@ if st.button("Сформировать инженерный отчет (PDF)"):
     except:
         font_name = 'Helvetica'
 
-    # --- ГРАФИК ДЛЯ PDF ---
+    # --- 1. ГРАФИК (адаптирован под PDF) ---
     fig_pdf, ax = plt.subplots(figsize=(8, 4))
-    ax.plot(Rs, dps, color='#0F172A', linewidth=2)
+    ax.plot(Rs, dps, color='#a30106', linewidth=2)  # Сделали линию фирменного красного цвета
     ax.set_yscale('log')
     ax.set_ylim(1, max(dps) * 2)
     ax.set_title("Зависимость избыточного давления от расстояния", fontname=font_name, fontsize=12)
@@ -257,72 +261,88 @@ if st.button("Сформировать инженерный отчет (PDF)"):
     ax.grid(False, which="minor")
 
     img_buf = io.BytesIO()
-    plt.savefig(img_buf, format='png', dpi=150, bbox_inches='tight')
+    plt.savefig(img_buf, format='png', dpi=200, bbox_inches='tight')  # Подняли качество до 200 dpi
     plt.close(fig_pdf)
     img_buf.seek(0)
 
-    # --- СОЗДАНИЕ PDF ---
+    # --- 2. СОЗДАНИЕ PDF ---
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)
     width, height = A4
 
-    # --- НОВАЯ ШАПКА PDF ---
-    # 1. Красная полоса сверху (фирменный цвет #a30106)
+    # --- 3. ШАПКА ---
+    # Фирменная красная полоса
     c.setFillColorRGB(0.64, 0.0, 0.02)
     c.rect(0, height - 10, width, 10, fill=1, stroke=0)
 
-    # 2. Вставляем логотип (если файл существует)
+    # Логотип
     if os.path.exists("logo.png"):
         try:
             c.drawImage("logo.png", 40, height - 80, width=160, height=50, preserveAspectRatio=True, mask='auto')
         except:
-            pass  # Если не удалось, просто пропускаем
+            pass
 
-    # 3. Заголовки
-    c.setFillColorRGB(0.1, 0.1, 0.1)  # Темно-серый текст
+    # Заголовок
+    c.setFillColorRGB(0.1, 0.1, 0.1)
     c.setFont(font_name, 16)
     c.drawString(40, height - 110, "Отчет: Экспресс-оценка параметров взрыва")
 
+    # Дата генерации
     c.setFont(font_name, 10)
-    c.setFillColorRGB(0.4, 0.4, 0.4)  # Светло-серый текст
-    c.drawString(40, height - 125, "Сгенерировано программой DETO-CALC")
+    c.setFillColorRGB(0.4, 0.4, 0.4)
+    current_date = datetime.datetime.now().strftime("%d.%m.%Y")
+    c.drawString(40, height - 125, f"Дата генерации: {current_date}")
 
-    # 4. Разделительная линия под шапкой
+    # Разделительная линия
     c.setStrokeColorRGB(0.8, 0.8, 0.8)
     c.setLineWidth(1)
     c.line(40, height - 140, width - 40, height - 140)
 
-    # --- ДАННЫЕ (Сдвинуты вниз из-за новой шапки) ---
+    # --- 4. ДАННЫЕ ---
     c.setFillColorRGB(0, 0, 0)
+
+    # Блок 1
     c.setFont(font_name, 12)
-    c.drawString(40, height - 180, "1. ИСХОДНЫЕ ДАННЫЕ:")
-    c.drawString(50, height - 205, f"• Взрывчатое вещество: {name}")
-    c.drawString(50, height - 225, f"• Масса заряда: {mass} кг")
-    c.drawString(50, height - 245, f"• Плотность заряда: {rho:.2f} г/см³")
+    c.drawString(40, height - 175, "1. ИСХОДНЫЕ ДАННЫЕ:")
+    c.setFont(font_name, 11)
+    c.drawString(50, height - 195, f"• Взрывчатое вещество: {name}")
+    c.drawString(50, height - 210, f"• Масса заряда: {mass} кг")
+    c.drawString(50, height - 225, f"• Плотность заряда: {rho:.2f} г/см³")
 
-    c.drawString(40, height - 290, "2. РЕЗУЛЬТАТЫ РАСЧЕТА:")
-    c.drawString(50, height - 315, f"• Скорость детонации: {D:.2f} км/с")
-    c.drawString(50, height - 335, f"• Давление Чепмена - Жуге: {P:.0f} кбар")
-    c.drawString(50, height - 355, f"• Тротиловый эквивалент: {q:.1f} кг")
+    # Блок 2
+    c.setFont(font_name, 12)
+    c.drawString(40, height - 265, "2. РЕЗУЛЬТАТЫ РАСЧЕТА:")
+    c.setFont(font_name, 11)
+    c.drawString(50, height - 285, f"• Скорость детонации: {D:.2f} км/с")
+    c.drawString(50, height - 300, f"• Давление Чепмена - Жуге: {P:.0f} кбар")
+    c.drawString(50, height - 315, f"• Тротиловый эквивалент: {q:.1f} кг")
 
-    # --- РАМКА ГЛАВНОГО РЕЗУЛЬТАТА ---
-    c.setStrokeColorRGB(0.64, 0.0, 0.02)  # Фирменный красный цвет
+    # Блок 3 (Главный результат - в рамке)
+    c.setStrokeColorRGB(0.64, 0.0, 0.02)  # Фирменный красный
     c.setLineWidth(1.5)
-    c.rect(40, height - 420, 510, 40, fill=0, stroke=1)
-    c.setFont(font_name, 13)
-    c.drawString(50, height - 405, f"Избыточное давление на R = {R:.0f} м: {dp_at_R:.1f} кПа")
+    c.rect(40, height - 360, 510, 30, fill=0, stroke=1)
+    c.setFont(font_name, 12)
+    c.drawString(50, height - 350, f"Избыточное давление на R = {R:.0f} м: {dp_at_R:.1f} кПа")
 
-    # --- ГРАФИК ---
+    # --- 5. ГРАФИК ---
     c.setFillColorRGB(0, 0, 0)
     c.setFont(font_name, 12)
-    c.drawString(40, height - 470, "3. ГРАФИЧЕСКАЯ ЗАВИСИМОСТЬ:")
-    c.drawImage(ImageReader(img_buf), 50, height - 780, width=500, height=280)
+    c.drawString(40, height - 400, "3. ГРАФИЧЕСКАЯ ЗАВИСИМОСТЬ:")
+    # Размещаем график (ширина 500, высота 280, центрируем по ширине A4)
+    c.drawImage(ImageReader(img_buf), 45, height - 680, width=500, height=280)
 
-    # --- ПОДВАЛ ---
-    c.setFont(font_name, 8)
+    # --- 6. ПОДВАЛ ---
+    # Рисуем серую линию над подвалом
+    c.setStrokeColorRGB(0.8, 0.8, 0.8)
+    c.line(40, 60, width - 40, 60)
+
+    c.setFont(font_name, 9)
     c.setFillColorRGB(0.5, 0.5, 0.5)
-    c.drawString(40, 30, "Документ сформирован автоматически.")
-    c.drawString(40, 15, "DETO-CALC © 2026. Все расчеты носят оценочный характер.")
+    c.drawString(40, 45, "Документ сформирован автоматически.")
+    c.drawString(40, 30, "DETO-CALC © 2026. Все расчеты носят оценочный характер.")
+    c.drawRightString(width - 40, 45, "Инженерный калькулятор физики взрыва")
+    c.drawRightString(width - 40, 30, "deto-calc.streamlit.app")
+
     c.save()
 
     st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
