@@ -46,9 +46,11 @@ header_html = f"""
         align-items: center;
         justify-content: space-between;
         background-color: #FFFFFF;
-        padding: 10px 0px;
+        padding: 10px 20px;
+        border-radius: 10px; /* Закруглили углы */
         margin-bottom: 30px;
-        border-bottom: 1px solid #E2E8F0;
+        border: 1px solid #E2E8F0; /* Рамка вокруг шапки */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Легкая тень */
     }}
     .header-left {{ display: flex; align-items: center; gap: 15px; }}
     .logo-img {{ height: 60px; object-fit: contain; }}
@@ -102,9 +104,9 @@ res_col1, res_col2, res_col3, res_col4 = st.columns(4)
 
 def custom_metric(title, value, unit=""):
     st.markdown(f"""
-        <div style="background-color: #F8FAFC; padding: 15px; border-radius: 8px; border: 1px solid #E2E8F0; border-left: 4px solid #0F172A; border-left-width: 4px;">
-            <p style="margin: 0; font-size: 12px; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">{title}</p>
-            <p style="margin: 5px 0 0 0; font-size: 24px; font-weight: 600; color: #0F172A;">{value} <span style="font-size: 14px; color: #64748B; font-weight: 400;">{unit}</span></p>
+        <div style="background-color: rgba(128, 128, 128, 0.1); padding: 15px; border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.2); border-left: 4px solid #d32f2f; border-left-width: 4px; color: inherit;">
+            <p style="margin: 0; font-size: 12px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px;">{title}</p>
+            <p style="margin: 5px 0 0 0; font-size: 24px; font-weight: 600;">{value} <span style="font-size: 14px; font-weight: 400; opacity: 0.8;">{unit}</span></p>
         </div>
     """, unsafe_allow_html=True)
 
