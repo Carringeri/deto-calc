@@ -196,13 +196,14 @@ fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=T
 
 # Самая важная настройка: template="streamlit" делает цвета адаптивными!
 fig.update_layout(
-    title="Зависимость избыточного давления от расстояния",
-    template="streamlit",
-    xaxis_title="Расстояние, м",
-    yaxis_title="Избыточное давление, кПа",
-    margin=dict(l=40, r=40, t=50, b=40),
-    height=400
+    # ... ваши текущие настройки ...
+    paper_bgcolor='rgba(255,255,255,1)', # Белый фон для графика
+    plot_bgcolor='rgba(255,255,255,1)',
 )
+# Добавляем тень через CSS-обертку (Streamlit не умеет напрямую в Plotly)
+st.markdown('<div style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 8px; padding: 10px; background-color: white;">', unsafe_allow_html=True)
+st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False}, key="main_chart")
+st.markdown('</div>', unsafe_allow_html=True)
 
 # Убираем мелкие цифры и делаем шрифт крупнее
 fig.update_yaxes(
