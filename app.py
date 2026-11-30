@@ -227,7 +227,7 @@ st.markdown('</div>', unsafe_allow_html=True)
 # Подсказка
 st.markdown("""
     <div style="background-color: #F1F5F9; padding: 10px 15px; border-radius: 6px; font-size: 13px; color: #475569; margin-top: 10px;">
-        💡 <b>Совет:</b> Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик сбрасывает масштаб.
+        <b>Совет:</b> Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик сбрасывает масштаб.
     </div>
 """, unsafe_allow_html=True)
 
