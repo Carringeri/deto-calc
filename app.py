@@ -143,7 +143,7 @@ fig.update_layout(
 fig.update_yaxes(
     dtick=1,
     tickfont=dict(size=13),
-    showminorticklabels=False, # <--- ВОТ ЗДЕСЬ ИСПРАВЛЕНИЕ
+    minorloglabels=None,  # <--- Правильный параметр для скрытия мелких логарифмических меток
     showgrid=True
 )
 
