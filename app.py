@@ -246,7 +246,7 @@ if st.button("Сформировать инженерный отчет (PDF)"):
 
     c.setFont(font_name, 10)
     c.setFillColorRGB(0.4, 0.4, 0.4)  # Светло-серый текст
-    c.drawString(40, height - 125, "Сгенерировано автоматически")
+    c.drawString(40, height - 125, "Сгенерировано программой DETO-CALC")
 
     # 4. Разделительная линия под шапкой
     c.setStrokeColorRGB(0.8, 0.8, 0.8)
@@ -263,7 +263,7 @@ if st.button("Сформировать инженерный отчет (PDF)"):
 
     c.drawString(40, height - 290, "2. РЕЗУЛЬТАТЫ РАСЧЕТА:")
     c.drawString(50, height - 315, f"• Скорость детонации: {D:.2f} км/с")
-    c.drawString(50, height - 335, f"• Давление Ч-Ж: {P:.0f} кбар")
+    c.drawString(50, height - 335, f"• Давление Чепмена - Жуге: {P:.0f} кбар")
     c.drawString(50, height - 355, f"• Тротиловый эквивалент: {q:.1f} кг")
 
     # --- РАМКА ГЛАВНОГО РЕЗУЛЬТАТА ---
@@ -286,5 +286,5 @@ if st.button("Сформировать инженерный отчет (PDF)"):
     c.drawString(40, 15, "DETO-CALC © 2026. Все расчеты носят оценочный характер.")
     c.save()
 
-    st.download_button(label="⬇️ Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
+    st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
                        mime="application/pdf")
