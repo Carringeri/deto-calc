@@ -141,14 +141,14 @@ fig.update_layout(
 
 # Убираем мелкие цифры и делаем шрифт крупнее
 fig.update_yaxes(
-    dtick=1, # Показывает только шаги в 10 раз (1, 10, 100, 1000)
-    tickfont=dict(size=13), # Размер шрифта
-    showminorlabels=False, # Скрывает мелкие цифры (2, 5)
+    dtick=1,
+    tickfont=dict(size=13),
+    showminorticklabels=False, # <--- ВОТ ЗДЕСЬ ИСПРАВЛЕНИЕ
     showgrid=True
 )
 
 fig.update_xaxes(
-    tickfont=dict(size=13) # Размер шрифта по оси X
+    tickfont=dict(size=13)
 )
 
 fig.update_traces(line_color='#EF4444', line_width=3)
