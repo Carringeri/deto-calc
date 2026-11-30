@@ -25,7 +25,7 @@ st.markdown("""
     /* Убираем лишние отступы сверху */
     .block-container { padding-top: 1rem; padding-bottom: 2rem; }
 
-    /* --- КРАСНАЯ КНОПКА --- */
+    /* --- КРАСНАЯ КНОПКА (Сформировать отчет) --- */
     div.stButton > button {
         background-color: #a30106 !important;
         color: white !important;
@@ -34,18 +34,21 @@ st.markdown("""
         padding: 10px 30px !important;
         font-weight: 600 !important;
         font-size: 16px !important;
-        transition: all 0.3s ease !important;
+        transition: all 0.3s ease !important; /* Плавность анимации */
         box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
     }
+
     div.stButton > button:hover {
         background-color: #7d0105 !important; 
         color: white !important;
-        box-shadow: 0 6px 12px rgba(163, 1, 6, 0.4) !important;
+        box-shadow: 0 8px 15px rgba(163, 1, 6, 0.3) !important;
+        transform: translateY(-3px) !important; /* Вот это поднимает кнопку вверх! */
+        border: none !important;
     }
 
-    /* --- СЕРАЯ КНОПКА (Скачать) --- */
+    /* --- СЕРАЯ КНОПКА (Скачать отчет) --- */
     div.stDownloadButton > button {
-        background-color: #6B7280 !important;
+        background-color: #6B7280 !important; 
         color: white !important;
         border-radius: 50px !important; 
         border: none !important;
@@ -55,10 +58,12 @@ st.markdown("""
         transition: all 0.3s ease !important;
         box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
     }
+
     div.stDownloadButton > button:hover {
         background-color: #4B5563 !important; 
         color: white !important;
-        box-shadow: 0 6px 12px rgba(0,0,0,0.2) !important;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2) !important;
+        transform: translateY(-3px) !important; /* Поднимаем и серую кнопку */
     }
         /* Стили для наших карточек */
     .metric-card {
