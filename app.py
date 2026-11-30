@@ -188,46 +188,49 @@ with res_col4:
 st.markdown("<br>", unsafe_allow_html=True)
 
 # --- ГРАФИК (АДАПТИВНЫЙ) ---
+# --- ГРАФИК ---
 Rs = np.linspace(1, 200, 200)
 dps = [sadovsky_dp_kpa(r, q) for r in Rs]
 chart_data = pd.DataFrame({"Расстояние, м": Rs, "ΔP, кПа": dps})
 
 fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=True)
 
-# Самая важная настройка: template="streamlit" делает цвета адаптивными!
 fig.update_layout(
-    # ... ваши текущие настройки ...
+    title="Зависимость избыточного давления от расстояния",
+    template="streamlit",
+    xaxis_title="Расстояние, м",
+    yaxis_title="Избыточное давление, кПа",
+    margin=dict(l=40, r=40, t=50, b=40),
+    height=400,
     paper_bgcolor='rgba(255,255,255,1)', # Белый фон для графика
-    plot_bgcolor='rgba(255,255,255,1)',
+    plot_bgcolor='rgba(255,255,255,1)'
 )
-# Добавляем тень через CSS-обертку (Streamlit не умеет напрямую в Plotly)
-st.markdown('<div style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 8px; padding: 10px; background-color: white;">', unsafe_allow_html=True)
-st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False}, key="main_chart")
-st.markdown('</div>', unsafe_allow_html=True)
 
-# Убираем мелкие цифры и делаем шрифт крупнее
+# Убираем мелкие цифры на осях
 fig.update_yaxes(
     dtick=1,
     tickfont=dict(size=13),
-    minorloglabels=None,  # <--- Правильный параметр для скрытия мелких логарифмических меток
+    showminorticklabels=False,
     showgrid=True
 )
-
-fig.update_xaxes(
-    tickfont=dict(size=13)
-)
-
+fig.update_xaxes(tickfont=dict(size=13))
 fig.update_traces(line_color='#a30106', line_width=3)
 
-st.plotly_chart(
-    fig,
-    use_container_width=True,
-    config={'displayModeBar': False, 'showTips': False},
-    key="main_chart"
-)
+# --- ОБЕРТКА ДЛЯ ГРАФИКА (добавляет тень) ---
+st.markdown('<div style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 8px; padding: 10px; background-color: white;">', unsafe_allow_html=True)
 
-# --- ПОДСКАЗКА ДЛЯ ПОЛЬЗОВАТЕЛЯ ---
-st.caption("*Совет: Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик по графику сбрасывает масштаб.*")
+# ВЫВОДИМ ГРАФИК ТОЛЬКО ОДИН РАЗ (с ключом)
+st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 'showTips': False}, key="main_chart")
+
+# Закрываем обертку
+st.markdown('</div>', unsafe_allow_html=True)
+
+# Подсказка
+st.markdown("""
+    <div style="background-color: #F1F5F9; padding: 10px 15px; border-radius: 6px; font-size: 13px; color: #475569; margin-top: 10px;">
+        💡 <b>Совет:</b> Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик сбрасывает масштаб.
+    </div>
+""", unsafe_allow_html=True)
 
 # --- БЛОК ЭКСПОРТА PDF ---
 if st.button("Сформировать инженерный отчет (PDF)"):
