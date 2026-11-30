@@ -1,3 +1,5 @@
+import base64
+import os
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -27,15 +29,50 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- ШАПКА САЙТА ---
-col_logo, col_title = st.columns([1, 4])
-with col_logo:
-    st.markdown("<h1 style='color: #0F172A; margin: 0;'>DETO-CALC</h1>", unsafe_allow_html=True)
-with col_title:
-    st.markdown(
-        "<p style='text-align: right; color: #64748B; margin-top: 15px; font-size: 14px;'>Инженерный калькулятор физики взрыва</p>",
-        unsafe_allow_html=True)
+# --- ФУНКЦИЯ ЗАГРУЗКИ ЛОГОТИПА ---
+def get_logo_base64():
+    if os.path.exists("logo.png"):
+        with open("logo.png", "rb") as f:
+            return base64.b64encode(f.read()).decode()
+    return ""
 
-st.markdown("---")
+logo_b64 = get_logo_base64()
+
+# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА ---
+header_html = f"""
+    <style>
+    .custom-header {{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #FFFFFF;
+        padding: 10px 0px; /* Убрал боковые отступы, чтобы было ровно с ползунками */
+        margin-bottom: 30px;
+        border-bottom: 1px solid #E2E8F0; /* Тонкая линия снизу */
+    }}
+    .header-left {{ display: flex; align-items: center; gap: 15px; }}
+    .logo-img {{ height: 60px; object-fit: contain; }} /* Размер логотипа */
+    .logo-placeholder {{ 
+        height: 45px; width: 45px; border-radius: 8px; 
+        background-color: #0F172A; color: white; 
+        display: flex; align-items: center; justify-content: center; 
+        font-weight: bold; font-size: 20px;
+    }}
+    .logo-text {{ color: #0F172A; font-size: 26px; font-weight: 800; margin: 0; letter-spacing: 1px; }}
+    .header-right {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
+    </style>
+
+    <div class="custom-header">
+        <div class="header-left">
+            {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
+            <h1 class="logo-text">DETO-CALC</h1>
+        </div>
+        <div class="header-right">
+            Инженерный калькулятор
+        </div>
+    </div>
+"""
+st.markdown(header_html, unsafe_allow_html=True)
 
 # --- ЗАГРУЗКА ДАННЫХ ---
 df = pd.read_csv("data/explosives.csv")
