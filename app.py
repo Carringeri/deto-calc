@@ -104,7 +104,7 @@ def get_logo_base64():
 
 logo_b64 = get_logo_base64()
 
-# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА ---
+# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА (АДАПТИВНАЯ) ---
 header_html = f"""
     <style>
     .custom-header {{
@@ -113,13 +113,14 @@ header_html = f"""
         justify-content: space-between;
         background-color: #FFFFFF;
         padding: 10px 20px;
-        border-radius: 10px; /* Закруглили углы */
-        margin-bottom: 30px;
-        border: 1px solid #E2E8F0; /* Рамка вокруг шапки */
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Легкая тень */
+        border-radius: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        flex-wrap: wrap; /* Разрешаем перенос элементов, если не влезают */
     }}
     .header-left {{ display: flex; align-items: center; gap: 15px; }}
-    .logo-img {{ height: 60px; object-fit: contain; }}
+    .logo-img {{ height: 50px; object-fit: contain; max-width: 100%; }}
     .logo-placeholder {{ 
         height: 45px; width: 45px; border-radius: 8px; 
         background-color: #0F172A; color: white; 
@@ -127,6 +128,20 @@ header_html = f"""
         font-weight: bold; font-size: 20px;
     }}
     .header-right {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
+
+    /* МАГИЯ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ */
+    @media (max-width: 768px) {{
+        .custom-header {{
+            justify-content: center; /* Центрируем логотип */
+            padding: 10px;
+        }}
+        .header-right {{
+            display: none; /* ПОЛНОСТЬЮ СКРЫВАЕМ ТЕКСТ СПРАВА НА ТЕЛЕФОНАХ */
+        }}
+        .logo-img {{
+            height: 40px; /* Делаем логотип чуть меньше */
+        }}
+    }}
     </style>
 
     <div class="custom-header">
