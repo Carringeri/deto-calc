@@ -130,7 +130,7 @@ header_html = f"""
         </div>
     </div>
 """
-st.markdown(header_html, unsafe_allow_html=True)
+st.markdown("<br><br>", unsafe_allow_html=True)
 
 # --- ЗАГРУЗКА ДАННЫХ ---
 df = pd.read_csv("data/explosives.csv")
