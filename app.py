@@ -191,6 +191,10 @@ fig.update_xaxes(
 fig.update_traces(line_color='#a30106', line_width=3)
 
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
+st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
+
+# --- ПОДСКАЗКА ДЛЯ ПОЛЬЗОВАТЕЛЯ ---
+st.caption("*Совет: Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик по графику сбрасывает масштаб.*")
 
 # --- БЛОК ЭКСПОРТА PDF ---
 if st.button("Сформировать инженерный отчет (PDF)"):
