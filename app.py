@@ -231,6 +231,12 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
+# ДОБАВЛЯЕМ ОТСТУП ВОТ ЗДЕСЬ:
+st.markdown("<br><br>", unsafe_allow_html=True)
+
+# Блок кнопки
+if st.button("Сформировать инженерный отчет (PDF)"):
+
 # --- БЛОК ЭКСПОРТА PDF ---
 if st.button("Сформировать инженерный отчет (PDF)"):
     import datetime
