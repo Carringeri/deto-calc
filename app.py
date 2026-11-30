@@ -46,26 +46,24 @@ header_html = f"""
         align-items: center;
         justify-content: space-between;
         background-color: #FFFFFF;
-        padding: 10px 0px; /* Убрал боковые отступы, чтобы было ровно с ползунками */
+        padding: 10px 0px;
         margin-bottom: 30px;
-        border-bottom: 1px solid #E2E8F0; /* Тонкая линия снизу */
+        border-bottom: 1px solid #E2E8F0;
     }}
     .header-left {{ display: flex; align-items: center; gap: 15px; }}
-    .logo-img {{ height: 60px; object-fit: contain; }} /* Размер логотипа */
+    .logo-img {{ height: 60px; object-fit: contain; }}
     .logo-placeholder {{ 
         height: 45px; width: 45px; border-radius: 8px; 
         background-color: #0F172A; color: white; 
         display: flex; align-items: center; justify-content: center; 
         font-weight: bold; font-size: 20px;
     }}
-    .logo-text {{ color: #0F172A; font-size: 26px; font-weight: 800; margin: 0; letter-spacing: 1px; }}
     .header-right {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
     </style>
 
     <div class="custom-header">
         <div class="header-left">
             {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
-            <h1 class="logo-text">DETO-CALC</h1>
         </div>
         <div class="header-right">
             Инженерный калькулятор
