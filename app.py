@@ -25,11 +25,11 @@ st.markdown("""
     h1, h2, h3 { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-weight: 600; color: #1E293B; }
     .stButton>button { width: 100%; border-radius: 4px; height: 3em; background-color: #0F172A; color: white; font-weight: 600; }
     .stButton>button:hover { background-color: #334155; color: white; }
-        /* Стили для кнопок (в виде таблетки) */
-    div.stButton > button, div.stDownloadButton > button {
+        /* --- КРАСНАЯ КНОПКА (Сформировать отчет) --- */
+    div.stButton > button {
         background-color: #a30106 !important;
         color: white !important;
-        border-radius: 50px !important; /* Скругление в виде таблетки */
+        border-radius: 50px !important; 
         border: none !important;
         padding: 10px 30px !important;
         font-weight: 600 !important;
@@ -38,12 +38,29 @@ st.markdown("""
         box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
     }
 
-    /* Эффект при наведении мыши (кнопка станет чуть темнее и появится тень) */
-    div.stButton > button:hover, div.stDownloadButton > button:hover {
+    div.stButton > button:hover {
         background-color: #7d0105 !important; 
         color: white !important;
         box-shadow: 0 6px 12px rgba(163, 1, 6, 0.4) !important;
+    }
+
+    /* --- СЕРАЯ КНОПКА (Скачать отчет) --- */
+    div.stDownloadButton > button {
+        background-color: #6B7280 !important; /* Приятный серый цвет */
+        color: white !important;
+        border-radius: 50px !important; 
         border: none !important;
+        padding: 10px 30px !important;
+        font-weight: 600 !important;
+        font-size: 16px !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+    }
+
+    div.stDownloadButton > button:hover {
+        background-color: #4B5563 !important; /* Темно-серый при наведении */
+        color: white !important;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.2) !important;
     }
     </style>
 """, unsafe_allow_html=True)
