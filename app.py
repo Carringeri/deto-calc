@@ -316,12 +316,12 @@ if st.button("Сформировать инженерный отчет (PDF)"):
 
     st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
                        mime="application/pdf")
-    # --- ПОДВАЛ САЙТА ---
-    st.markdown("---")
-    st.markdown("""
-        <div style="text-align: center; color: #64748B; font-size: 12px; padding: 20px 0;">
-            <p><b>DETO-CALC</b> © 2026. Инженерный калькулятор физики взрыва.</p>
-            <p>Все расчеты основаны на открытых верифицированных методиках (Камлет-Джекобс, Садовский). <br> 
-            Программа не является конструкторской документацией и носит оценочный характер.</p>
-        </div>
-    """, unsafe_allow_html=True)
+# --- ПОДВАЛ САЙТА ---
+st.markdown("---")
+st.markdown("""
+    <div style="text-align: center; color: #64748B; font-size: 12px; padding: 20px 0;">
+        <p><b>DETO-CALC</b> © 2026. Инженерный калькулятор физики взрыва.</p>
+        <p>Все расчеты основаны на открытых верифицированных методиках (Камлет-Джекобс, Садовский). <br> 
+        Программа не является конструкторской документацией и носит оценочный характер.</p>
+    </div>
+""", unsafe_allow_html=True)
