@@ -1,12 +1,12 @@
-import matplotlib.ticker as ticker
-import base64
-import os
 import numpy as np
 import pandas as pd
 import streamlit as st
 from core.detonation import kamlet_jacobs, tnt_equivalent
 from core.blast import sadovsky_dp_kpa
 import io
+import os
+import base64
+import datetime
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
@@ -18,121 +18,101 @@ import plotly.express as px
 
 # --- НАСТРОЙКА СТРАНИЦЫ ---
 st.set_page_config(page_title="DETO-CALC", page_icon="⚙️", layout="wide", initial_sidebar_state="collapsed")
-# Скрываем верхнюю панель Streamlit
+
+# --- ГЛОБАЛЬНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
     <style>
-    /* Скрываем верхнюю панель (header) */
-    header {visibility: hidden;}
-    /* Скрываем меню и футер (на всякий случай) */
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    </style>
-""", unsafe_allow_html=True)
+    /* Убираем верхнюю панель Streamlit */
+    header[data-testid="stHeader"] { display: none !important; }
 
-# --- КАСТОМНЫЕ СТИЛИ (CSS) ---
-st.markdown("""
-    <style>
-        /* Уничтожаем верхнюю панель Streamlit полностью */
-    header[data-testid="stHeader"] {
-        display: none !important;
-    }
-    
-    /* Убираем все отступы сверху у главного контейнера */
-    .block-container {
-        padding-top: 0rem !important;
-        margin-top: 0rem !important;
-        padding-bottom: 2rem !important;
-        max-width: 100% !important;
-    }
-
-    /* Убираем отступ у самого верхнего элемента страницы */
-    div[data-testid="stAppViewBlockContainer"] {
-        padding-top: 0rem !important;
-    }
-        /* Полностью скрываем служебный хедер Streamlit, чтобы убрать пустоту сверху */
-    header[data-testid="stHeader"] {
-        display: none !important;
-    }
-    
-    /* Прижимаем контейнер к самому верху */
-    .block-container {
-        padding-top: 0rem !important;
-        margin-top: -1rem !important; /* Отрицательный отступ тянет контент вверх */
-        padding-bottom: 2rem !important;
-        max-width: 100% !important;
-    }
-    /* Убираем верхний отступ у главного контейнера */
+    /* Настройка контейнера */
     .block-container { 
         padding-top: 0rem !important; 
         padding-bottom: 2rem !important;
         max-width: 100% !important;
     }
 
-    /* Наша шапка */
-    .custom-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background-color: #FFFFFF;
-        padding: 15px 40px;
-        width: 100vw; /* Растягиваем на всю ширину экрана */
-        position: relative;
-        left: 50%;
-        right: 50%;
-        margin-left: -50vw;
-        margin-right: -50vw;
-        box-sizing: border-box;
-        border-bottom: 1px solid #E2E8F0;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    /* Стили для карточек (анимация) */
+    .metric-card {
+        background-color: rgba(128, 128, 128, 0.05);
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid rgba(128, 128, 128, 0.2);
+        border-left: 4px solid #a30106;
+        color: inherit;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        transition: all 0.3s ease !important;
     }
-    .header-left { display: flex; align-items: center; gap: 15px; }
-    .logo-img { height: 45px; object-fit: contain; max-width: 100%; }
-    .logo-placeholder { 
-        height: 45px; width: 45px; border-radius: 8px; 
-        background-color: #0F172A; color: white; 
-        display: flex; align-items: center; justify-content: center; 
-        font-weight: bold; font-size: 20px;
+    .metric-card:hover {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        transform: translateY(-5px) !important;
     }
-    .header-right { color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
 
-    @media (max-width: 768px) {
-        .custom-header { justify-content: center; padding: 10px; }
-        .header-right { display: none; }
-        .logo-img { height: 35px; }
+    /* Кнопки (в виде таблетки и с анимацией) */
+    div.stButton > button, div.stDownloadButton > button {
+        border-radius: 50px !important; 
+        padding: 10px 30px !important;
+        font-weight: 600 !important;
+        font-size: 16px !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+        border: none !important;
     }
+    div.stButton > button { background-color: #a30106 !important; color: white !important; }
+    div.stDownloadButton > button { background-color: #6B7280 !important; color: white !important; }
+
+    div.stButton > button:hover, div.stDownloadButton > button:hover {
+        transform: translateY(-3px) !important;
+    }
+    div.stButton > button:hover { background-color: #7d0105 !important; color: white !important; box-shadow: 0 8px 15px rgba(163, 1, 6, 0.3) !important; }
+    div.stDownloadButton > button:hover { background-color: #4B5563 !important; color: white !important; box-shadow: 0 8px 15px rgba(0,0,0,0.2) !important; }
     </style>
 """, unsafe_allow_html=True)
 
-# --- ШАПКА САЙТА ---
-# --- ФУНКЦИЯ ЗАГРУЗКИ ЛОГОТИПА ---
+
+# --- ЛОГОТИП И ШАПКА ---
 def get_logo_base64():
     if os.path.exists("logo.png"):
         with open("logo.png", "rb") as f:
             return base64.b64encode(f.read()).decode()
     return ""
 
+
 logo_b64 = get_logo_base64()
 
-# --- ШАПКА САЙТА ---
 header_html = f"""
+    <style>
+    .custom-header {{
+        display: flex; align-items: center; justify-content: space-between;
+        background-color: #FFFFFF; padding: 15px 40px;
+        width: 100vw; position: relative; left: 50%; right: 50%;
+        margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;
+        border-bottom: 1px solid #E2E8F0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }}
+    .header-left {{ display: flex; align-items: center; gap: 15px; }}
+    .logo-img {{ height: 45px; object-fit: contain; max-width: 100%; }}
+    .logo-placeholder {{ height: 45px; width: 45px; border-radius: 8px; background-color: #0F172A; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }}
+    .header-right {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
+    @media (max-width: 768px) {{
+        .custom-header {{ justify-content: center; padding: 10px; }}
+        .header-right {{ display: none; }}
+        .logo-img {{ height: 35px; }}
+    }}
+    </style>
     <div class="custom-header">
         <div class="header-left">
             {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
         </div>
-        <div class="header-right">
-            Инженерный калькулятор
-        </div>
+        <div class="header-right">Инженерный калькулятор</div>
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
 
-# --- ОТСТУП ДЛЯ КОНТЕНТА ---
-st.markdown("<br>", unsafe_allow_html=True)
+# --- ОСНОВНОЙ КОНТЕНТ (возвращаем отступы) ---
+st.markdown('<div style="padding: 0 3rem;">', unsafe_allow_html=True)
 
-# --- ЗАГРУЗКА ДАННЫХ ---
 df = pd.read_csv("data/explosives.csv")
 
-# --- ВВОД ДАННЫХ ---
 col1, col2 = st.columns(2)
 with col1:
     st.markdown("#### Параметры заряда")
@@ -145,82 +125,59 @@ with col2:
     rho = st.slider("Плотность заряда, г/см³", 0.8, float(row["rho_max"]), float(row["rho_max"]))
     R = st.slider("Расстояние от центра, м", 1.0, 200.0, 20.0, step=1.0)
 
-# --- РАСЧЕТЫ ---
 D, P = kamlet_jacobs(rho, row["Q_cal_g"], row["N"], row["M"])
 q = tnt_equivalent(mass, row["Q_cal_g"])
 dp_at_R = sadovsky_dp_kpa(R, q)
 
-st.markdown("---")
-
-# --- ВЫВОД РЕЗУЛЬТАТОВ ---
+st.markdown("<br>", unsafe_allow_html=True)
 st.markdown("#### Результаты расчета")
 res_col1, res_col2, res_col3, res_col4 = st.columns(4)
 
 
-def custom_metric(title, value, unit="", icon=""):
+def custom_metric(title, value, unit=""):
     st.markdown(f"""
         <div class="metric-card">
-            <p style="margin: 0; font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px;">{icon} {title}</p>
+            <p style="margin: 0; font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px;">{title}</p>
             <p style="margin: 5px 0 0 0; font-size: 24px; font-weight: 600;">{value} <span style="font-size: 14px; font-weight: 400; opacity: 0.8;">{unit}</span></p>
         </div>
     """, unsafe_allow_html=True)
 
-with res_col1:
-    custom_metric("Скорость детонации", f"{D:.2f}", "км/с")
-with res_col2:
-    custom_metric("Давление Чепмена - Жуге", f"{P:.0f}", "кбар")
-with res_col3:
-    custom_metric("Тротиловый эквивалент", f"{q:.1f}", "кг")
-with res_col4:
-    custom_metric("ΔP на расстоянии", f"{dp_at_R:.1f}", "кПа")
+
+with res_col1: custom_metric("Скорость детонации", f"{D:.2f}", "км/с")
+with res_col2: custom_metric("Давление Чепмена - Жуге", f"{P:.0f}", "кбар")
+with res_col3: custom_metric("Тротиловый эквивалент", f"{q:.1f}", "кг")
+with res_col4: custom_metric("ΔP на расстоянии", f"{dp_at_R:.1f}", "кПа")
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# --- ГРАФИК (АДАПТИВНЫЙ) ---
 # --- ГРАФИК ---
 Rs = np.linspace(1, 200, 200)
 dps = [sadovsky_dp_kpa(r, q) for r in Rs]
 chart_data = pd.DataFrame({"Расстояние, м": Rs, "ΔP, кПа": dps})
 
 fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=True)
-
 fig.update_layout(
     title="Зависимость избыточного давления от расстояния",
-    template="streamlit",
-    xaxis_title="Расстояние, м",
-    yaxis_title="Избыточное давление, кПа",
-    margin=dict(l=40, r=40, t=50, b=40),
-    height=400,
-    paper_bgcolor='rgba(255,255,255,1)', # Белый фон для графика
-    plot_bgcolor='rgba(255,255,255,1)'
+    template="streamlit", xaxis_title="Расстояние, м", yaxis_title="Избыточное давление, кПа",
+    margin=dict(l=40, r=40, t=50, b=40), height=400,
+    paper_bgcolor='rgba(255,255,255,1)', plot_bgcolor='rgba(255,255,255,1)'
 )
-
-# Убираем мелкие цифры на осях
-fig.update_yaxes(
-    dtick=1,
-    tickfont=dict(size=13),
-    showgrid=True
-)
+fig.update_yaxes(dtick=1, tickfont=dict(size=13), showgrid=True)
 fig.update_xaxes(tickfont=dict(size=13))
 fig.update_traces(line_color='#a30106', line_width=3)
 
-# --- ОБЕРТКА ДЛЯ ГРАФИКА (добавляет тень) ---
-st.markdown('<div style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 8px; padding: 10px; background-color: white;">', unsafe_allow_html=True)
-
-# ВЫВОДИМ ГРАФИК ТОЛЬКО ОДИН РАЗ (с ключом)
+st.markdown(
+    '<div style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 8px; padding: 10px; background-color: white;">',
+    unsafe_allow_html=True)
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 'showTips': False}, key="main_chart")
-
-# Закрываем обертку
 st.markdown('</div>', unsafe_allow_html=True)
 
-# Подсказка
 st.markdown("""
     <div style="background-color: #F1F5F9; padding: 10px 15px; border-radius: 6px; font-size: 13px; color: #475569; margin-top: 10px;">
-        <b>Совет:</b> Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик сбрасывает масштаб.
+        💡 <b>Совет:</b> Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик сбрасывает масштаб.
     </div>
 """, unsafe_allow_html=True)
 
-# ДОБАВЛЯЕМ ОТСТУП ВОТ ЗДЕСЬ:
 st.markdown("<br><br>", unsafe_allow_html=True)
 
 # --- БЛОК ЭКСПОРТА PDF ---
@@ -337,8 +294,10 @@ if st.button("Сформировать инженерный отчет (PDF)"):
 
     c.save()
 
-    st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
+    st.download_button(label="⬇️ Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
                        mime="application/pdf")
+
+    st.markdown('</div>', unsafe_allow_html=True)  # Закрываем отступы
 # --- ПОДВАЛ САЙТА ---
 st.markdown("---")
 st.markdown("""
