@@ -18,6 +18,16 @@ import plotly.express as px
 
 # --- НАСТРОЙКА СТРАНИЦЫ ---
 st.set_page_config(page_title="DETO-CALC", page_icon="💥", layout="wide", initial_sidebar_state="collapsed")
+# Скрываем верхнюю панель Streamlit
+st.markdown("""
+    <style>
+    /* Скрываем верхнюю панель (header) */
+    header {visibility: hidden;}
+    /* Скрываем меню и футер (на всякий случай) */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    </style>
+""", unsafe_allow_html=True)
 
 # --- КАСТОМНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
