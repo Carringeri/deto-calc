@@ -32,6 +32,18 @@ st.markdown("""
 # --- КАСТОМНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
     <style>
+        /* Полностью скрываем служебный хедер Streamlit, чтобы убрать пустоту сверху */
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+    
+    /* Прижимаем контейнер к самому верху */
+    .block-container {
+        padding-top: 0rem !important;
+        margin-top: -1rem !important; /* Отрицательный отступ тянет контент вверх */
+        padding-bottom: 2rem !important;
+        max-width: 100% !important;
+    }
     /* Убираем верхний отступ у главного контейнера */
     .block-container { 
         padding-top: 0rem !important; 
