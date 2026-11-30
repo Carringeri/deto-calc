@@ -99,6 +99,12 @@ header_html = f"""
         font-weight: bold; font-size: 20px;
     }}
     .header-right {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
+        /* Эффект наведения для карточек */
+    div[data-testid="stMarkdownContainer"] > div > div:hover {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+    }
     </style>
 
     <div class="custom-header">
