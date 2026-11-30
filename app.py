@@ -60,6 +60,24 @@ st.markdown("""
         color: white !important;
         box-shadow: 0 6px 12px rgba(0,0,0,0.2) !important;
     }
+        /* Стили для наших карточек */
+    .metric-card {
+        background-color: rgba(128, 128, 128, 0.05);
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid rgba(128, 128, 128, 0.2);
+        border-left: 4px solid #a30106;
+        color: inherit;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        transition: all 0.3s ease !important; /* Плавный переход */
+    }
+
+    /* Эффект при наведении */
+    .metric-card:hover {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        transform: translateY(-5px) !important; /* Поднимает карточку вверх на 5 пикселей */
+        border-left: 4px solid #a30106 !important; /* Оставляет красную полоску */
+    }
     </style>
 """, unsafe_allow_html=True)
 
@@ -137,10 +155,10 @@ st.markdown("#### Результаты расчета")
 res_col1, res_col2, res_col3, res_col4 = st.columns(4)
 
 
-def custom_metric(title, value, unit=""):
+def custom_metric(title, value, unit="", icon=""):
     st.markdown(f"""
-        <div style="background-color: rgba(128, 128, 128, 0.1); padding: 15px; border-radius: 8px; border: 1px solid rgba(128, 128, 128, 0.2); border-left: 4px solid #a30106; border-left-width: 4px; color: inherit;">
-            <p style="margin: 0; font-size: 12px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px;">{title}</p>
+        <div class="metric-card">
+            <p style="margin: 0; font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px;">{icon} {title}</p>
             <p style="margin: 5px 0 0 0; font-size: 24px; font-weight: 600;">{value} <span style="font-size: 14px; font-weight: 400; opacity: 0.8;">{unit}</span></p>
         </div>
     """, unsafe_allow_html=True)
