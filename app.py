@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import plotly.express as px
 
 # --- НАСТРОЙКА СТРАНИЦЫ ---
-st.set_page_config(page_title="DETO-CALC", page_icon="⚙️", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="DETO-CALC", page_icon="💥", layout="wide", initial_sidebar_state="collapsed")
 
 # --- ГЛОБАЛЬНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
