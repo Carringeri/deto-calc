@@ -134,12 +134,23 @@ fig.update_layout(
     title="Зависимость избыточного давления от расстояния",
     template="streamlit",
     xaxis_title="Расстояние, м",
-    yaxis_title="Избыточное давление, кПа (лог. шкала)",
+    yaxis_title="Избыточное давление, кПа",
     margin=dict(l=40, r=40, t=50, b=40),
     height=400
 )
 
-# Делаем линию ярко-красной, чтобы она контрастировала с любым фоном
+# Убираем мелкие цифры и делаем шрифт крупнее
+fig.update_yaxes(
+    dtick=1, # Показывает только шаги в 10 раз (1, 10, 100, 1000)
+    tickfont=dict(size=13), # Размер шрифта
+    showminorlabels=False, # Скрывает мелкие цифры (2, 5)
+    showgrid=True
+)
+
+fig.update_xaxes(
+    tickfont=dict(size=13) # Размер шрифта по оси X
+)
+
 fig.update_traces(line_color='#EF4444', line_width=3)
 
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
