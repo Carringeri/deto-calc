@@ -294,7 +294,7 @@ if st.button("Сформировать инженерный отчет (PDF)"):
 
     c.save()
 
-    st.download_button(label="⬇️ Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
+    st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
                        mime="application/pdf")
 
     st.markdown('</div>', unsafe_allow_html=True)  # Закрываем отступы
