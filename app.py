@@ -210,10 +210,6 @@ fig.update_layout(
 fig.update_yaxes(
     dtick=1,
     tickfont=dict(size=13),
-    minor=dict(
-        showgrid=False,
-        minorloglabels=None # <--- Правильный параметр для скрытия мелких логарифмических меток
-    ),
     showgrid=True
 )
 fig.update_xaxes(tickfont=dict(size=13))
