@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import plotly.express as px
 
 # --- НАСТРОЙКА СТРАНИЦЫ ---
-st.set_page_config(page_title="DETO-CALC", page_icon="⚙️", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="DETO-CALC", page_icon="logo.png", layout="wide", initial_sidebar_state="collapsed")
 
 # --- КАСТОМНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
@@ -204,8 +204,8 @@ if st.button("Сформировать инженерный отчет (PDF)"):
     c.setFont(font_name, 8)
     c.setFillColorRGB(0.5, 0.5, 0.5)
     c.drawString(40, 30, "Документ сформирован автоматически.")
-    c.drawString(40, 15, "DETO-CALC © 2024. Все расчеты носят оценочный характер.")
+    c.drawString(40, 15, "DETO-CALC © 2026. Все расчеты носят оценочный характер.")
     c.save()
 
-    st.download_button(label="⬇️ Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
+    st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
                        mime="application/pdf")
