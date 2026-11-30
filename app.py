@@ -114,23 +114,32 @@ def get_logo_base64():
 
 logo_b64 = get_logo_base64()
 
-# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА (АДАПТИВНАЯ) ---
+# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА (НА ВСЮ ШИРИНУ) ---
 header_html = f"""
     <style>
+    /* Убираем отступы у главного контейнера Streamlit */
+    .block-container {{
+        padding-top: 0rem !important;
+        padding-bottom: 2rem !important;
+        padding-left: 0rem !important;
+        padding-right: 0rem !important;
+        max-width: 100% !important;
+    }}
+
+    /* Стили для нашей шапки */
     .custom-header {{
         display: flex;
         align-items: center;
         justify-content: space-between;
         background-color: #FFFFFF;
-        padding: 10px 20px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        border: 1px solid #E2E8F0;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        flex-wrap: wrap; /* Разрешаем перенос элементов, если не влезают */
+        padding: 15px 40px; /* Отступы внутри шапки */
+        width: 100%;
+        box-sizing: border-box;
+        border-bottom: 1px solid #E2E8F0; /* Тонкая линия снизу */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
     }}
     .header-left {{ display: flex; align-items: center; gap: 15px; }}
-    .logo-img {{ height: 50px; object-fit: contain; max-width: 100%; }}
+    .logo-img {{ height: 45px; object-fit: contain; max-width: 100%; }}
     .logo-placeholder {{ 
         height: 45px; width: 45px; border-radius: 8px; 
         background-color: #0F172A; color: white; 
@@ -139,17 +148,17 @@ header_html = f"""
     }}
     .header-right {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
 
-    /* МАГИЯ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ */
+    /* Адаптивность для телефонов */
     @media (max-width: 768px) {{
         .custom-header {{
-            justify-content: center; /* Центрируем логотип */
+            justify-content: center;
             padding: 10px;
         }}
         .header-right {{
-            display: none; /* ПОЛНОСТЬЮ СКРЫВАЕМ ТЕКСТ СПРАВА НА ТЕЛЕФОНАХ */
+            display: none; 
         }}
         .logo-img {{
-            height: 40px; /* Делаем логотип чуть меньше */
+            height: 35px; 
         }}
     }}
     </style>
@@ -164,6 +173,17 @@ header_html = f"""
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
+
+# --- ВАЖНО: возвращаем отступы для остального контента ---
+st.markdown("""
+    <style>
+    /* Возвращаем боковые отступы для контента под шапкой */
+    div[data-testid="stVerticalBlock"] > div:not(:first-child) {{
+        padding-left: 3rem !important;
+        padding-right: 3rem !important;
+    }}
+    </style>
+""", unsafe_allow_html=True)
 
 # --- ЗАГРУЗКА ДАННЫХ ---
 df = pd.read_csv("data/explosives.csv")
