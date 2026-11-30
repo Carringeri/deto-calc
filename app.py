@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import plotly.express as px
 
 # --- НАСТРОЙКА СТРАНИЦЫ ---
-st.set_page_config(page_title="DETO-CALC", page_icon="💥", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="DETO-CALC", page_icon="⚙️", layout="wide", initial_sidebar_state="collapsed")
 # Скрываем верхнюю панель Streamlit
 st.markdown("""
     <style>
@@ -32,74 +32,44 @@ st.markdown("""
 # --- КАСТОМНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
     <style>
-        /* Стили для заголовков разделов */
-    h3 {
-        color: #0F172A !important;
-        font-weight: 600 !important;
-        padding-bottom: 8px;
-        border-bottom: 2px solid #E2E8F0;
-        margin-bottom: 20px !important;
-    }
-    /* Убираем лишние отступы сверху */
-    .block-container { padding-top: 1rem; padding-bottom: 2rem; }
-
-    /* --- КРАСНАЯ КНОПКА (Сформировать отчет) --- */
-    div.stButton > button {
-        background-color: #a30106 !important;
-        color: white !important;
-        border-radius: 50px !important; 
-        border: none !important;
-        padding: 10px 30px !important;
-        font-weight: 600 !important;
-        font-size: 16px !important;
-        transition: all 0.3s ease !important; /* Плавность анимации */
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+    /* Убираем верхний отступ у главного контейнера */
+    .block-container { 
+        padding-top: 0rem !important; 
+        padding-bottom: 2rem !important;
+        max-width: 100% !important;
     }
 
-    div.stButton > button:hover {
-        background-color: #7d0105 !important; 
-        color: white !important;
-        box-shadow: 0 8px 15px rgba(163, 1, 6, 0.3) !important;
-        transform: translateY(-3px) !important; /* Вот это поднимает кнопку вверх! */
-        border: none !important;
+    /* Наша шапка */
+    .custom-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #FFFFFF;
+        padding: 15px 40px;
+        width: 100vw; /* Растягиваем на всю ширину экрана */
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
+        box-sizing: border-box;
+        border-bottom: 1px solid #E2E8F0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
     }
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .logo-img { height: 45px; object-fit: contain; max-width: 100%; }
+    .logo-placeholder { 
+        height: 45px; width: 45px; border-radius: 8px; 
+        background-color: #0F172A; color: white; 
+        display: flex; align-items: center; justify-content: center; 
+        font-weight: bold; font-size: 20px;
+    }
+    .header-right { color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
 
-    /* --- СЕРАЯ КНОПКА (Скачать отчет) --- */
-    div.stDownloadButton > button {
-        background-color: #6B7280 !important; 
-        color: white !important;
-        border-radius: 50px !important; 
-        border: none !important;
-        padding: 10px 30px !important;
-        font-weight: 600 !important;
-        font-size: 16px !important;
-        transition: all 0.3s ease !important;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
-    }
-
-    div.stDownloadButton > button:hover {
-        background-color: #4B5563 !important; 
-        color: white !important;
-        box-shadow: 0 8px 15px rgba(0,0,0,0.2) !important;
-        transform: translateY(-3px) !important; /* Поднимаем и серую кнопку */
-    }
-        /* Стили для наших карточек */
-    .metric-card {
-        background-color: rgba(128, 128, 128, 0.05);
-        padding: 15px;
-        border-radius: 8px;
-        border: 1px solid rgba(128, 128, 128, 0.2);
-        border-left: 4px solid #a30106;
-        color: inherit;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        transition: all 0.3s ease !important; /* Плавный переход */
-    }
-
-    /* Эффект при наведении */
-    .metric-card:hover {
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
-        transform: translateY(-5px) !important; /* Поднимает карточку вверх на 5 пикселей */
-        border-left: 4px solid #a30106 !important; /* Оставляет красную полоску */
+    @media (max-width: 768px) {
+        .custom-header { justify-content: center; padding: 10px; }
+        .header-right { display: none; }
+        .logo-img { height: 35px; }
     }
     </style>
 """, unsafe_allow_html=True)
@@ -114,55 +84,8 @@ def get_logo_base64():
 
 logo_b64 = get_logo_base64()
 
-# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА (НА ВСЮ ШИРИНУ) ---
+# --- ШАПКА САЙТА ---
 header_html = f"""
-    <style>
-    /* Убираем отступы у главного контейнера Streamlit */
-    .block-container {{
-        padding-top: 0rem !important;
-        padding-bottom: 2rem !important;
-        padding-left: 0rem !important;
-        padding-right: 0rem !important;
-        max-width: 100% !important;
-    }}
-
-    /* Стили для нашей шапки */
-    .custom-header {{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background-color: #FFFFFF;
-        padding: 15px 40px; /* Отступы внутри шапки */
-        width: 100%;
-        box-sizing: border-box;
-        border-bottom: 1px solid #E2E8F0; /* Тонкая линия снизу */
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-    }}
-    .header-left {{ display: flex; align-items: center; gap: 15px; }}
-    .logo-img {{ height: 45px; object-fit: contain; max-width: 100%; }}
-    .logo-placeholder {{ 
-        height: 45px; width: 45px; border-radius: 8px; 
-        background-color: #0F172A; color: white; 
-        display: flex; align-items: center; justify-content: center; 
-        font-weight: bold; font-size: 20px;
-    }}
-    .header-right {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
-
-    /* Адаптивность для телефонов */
-    @media (max-width: 768px) {{
-        .custom-header {{
-            justify-content: center;
-            padding: 10px;
-        }}
-        .header-right {{
-            display: none; 
-        }}
-        .logo-img {{
-            height: 35px; 
-        }}
-    }}
-    </style>
-
     <div class="custom-header">
         <div class="header-left">
             {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
@@ -174,16 +97,8 @@ header_html = f"""
 """
 st.markdown(header_html, unsafe_allow_html=True)
 
-# --- ВАЖНО: возвращаем отступы для остального контента ---
-st.markdown("""
-    <style>
-    /* Возвращаем боковые отступы для контента под шапкой */
-    div[data-testid="stVerticalBlock"] > div:not(:first-child) {{
-        padding-left: 3rem !important;
-        padding-right: 3rem !important;
-    }}
-    </style>
-""", unsafe_allow_html=True)
+# --- ОТСТУП ДЛЯ КОНТЕНТА ---
+st.markdown("<br>", unsafe_allow_html=True)
 
 # --- ЗАГРУЗКА ДАННЫХ ---
 df = pd.read_csv("data/explosives.csv")
