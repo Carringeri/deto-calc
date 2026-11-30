@@ -22,6 +22,14 @@ st.set_page_config(page_title="DETO-CALC", page_icon="💥", layout="wide", init
 # --- КАСТОМНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
     <style>
+        /* Стили для заголовков разделов */
+    h3 {
+        color: #0F172A !important;
+        font-weight: 600 !important;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #E2E8F0;
+        margin-bottom: 20px !important;
+    }
     /* Убираем лишние отступы сверху */
     .block-container { padding-top: 1rem; padding-bottom: 2rem; }
 
