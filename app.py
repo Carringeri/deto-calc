@@ -25,15 +25,40 @@ st.markdown("""
     /* Убираем лишние отступы сверху */
     .block-container { padding-top: 1rem; padding-bottom: 2rem; }
 
-    /* Стили для кнопок */
-    .stButton>button { width: 100%; border-radius: 4px; height: 3em; background-color: #0F172A; color: white; font-weight: 600; }
-    .stButton>button:hover { background-color: #334155; color: white; }
+    /* --- КРАСНАЯ КНОПКА --- */
+    div.stButton > button {
+        background-color: #a30106 !important;
+        color: white !important;
+        border-radius: 50px !important; 
+        border: none !important;
+        padding: 10px 30px !important;
+        font-weight: 600 !important;
+        font-size: 16px !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+    }
+    div.stButton > button:hover {
+        background-color: #7d0105 !important; 
+        color: white !important;
+        box-shadow: 0 6px 12px rgba(163, 1, 6, 0.4) !important;
+    }
 
-    /* Эффект наведения для карточек */
-    div[data-testid="stMarkdownContainer"] > div > div:hover {
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
-        transform: translateY(-2px);
-        transition: all 0.3s ease;
+    /* --- СЕРАЯ КНОПКА (Скачать) --- */
+    div.stDownloadButton > button {
+        background-color: #6B7280 !important;
+        color: white !important;
+        border-radius: 50px !important; 
+        border: none !important;
+        padding: 10px 30px !important;
+        font-weight: 600 !important;
+        font-size: 16px !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+    }
+    div.stDownloadButton > button:hover {
+        background-color: #4B5563 !important; 
+        color: white !important;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.2) !important;
     }
     </style>
 """, unsafe_allow_html=True)
