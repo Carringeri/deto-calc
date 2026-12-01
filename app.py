@@ -22,11 +22,6 @@ st.set_page_config(page_title="DETO-CALC", page_icon="💥", layout="wide", init
 # --- ГЛОБАЛЬНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
     <style>
-    /* Пытаемся скрыть плашку Hosted with Streamlit */
-    [data-testid="stAppDeployButton"] { display: none !important; }
-    .stAppDeployButton { display: none !important; }
-    a[href*="streamlit.io"] { display: none !important; }
-    
     /* Убираем верхнюю панель Streamlit */
     header[data-testid="stHeader"] { display: none !important; }
 
