@@ -22,6 +22,10 @@ st.set_page_config(page_title="DETO-CALC", page_icon="💥", layout="wide", init
 # --- ГЛОБАЛЬНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
     <style>
+        /* Скрываем кнопку Manage app */
+    [data-testid="stAppDeployButton"] {
+        display: none !important;
+    }
     /* Убираем верхнюю панель Streamlit */
     header[data-testid="stHeader"] { display: none !important; }
 
