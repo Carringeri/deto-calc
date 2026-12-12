@@ -336,8 +336,8 @@ fig.update_layout(
     yaxis_title="Избыточное давление, кПа",
     margin=dict(l=20, r=20, t=50, b=20),
     height=400,
-    paper_bgcolor='#F8FAFC', # Фон графика теперь совпадает с фоном карточки
-    plot_bgcolor='#F8FAFC',
+    paper_bgcolor='#FFFFFF', # Фон графика теперь совпадает с фоном карточки
+    plot_bgcolor='#FFFFFF',
     # --- ОТКЛЮЧАЕМ ПРАВУЮ ОСЬ, ЧТОБЫ УБРАТЬ СКРОЛЛ ---
     yaxis2=dict(overlaying='y', side='right', showgrid=False, zeroline=False, visible=False)
 )
@@ -350,7 +350,7 @@ fig.update_traces(line_color='#a30106', line_width=3)
 st.markdown("""
     <style>
     div[data-testid="stPlotlyChart"] {
-        background-color: #F8FAFC;
+        background-color: #FFFFFF;
         border-radius: 8px;
         border: 1px solid #E2E8F0;
         border-left: 4px solid #a30106; /* Красная полоса слева */
