@@ -122,17 +122,9 @@ def get_logo_base64():
 if 'is_pro' not in st.session_state:
     st.session_state.is_pro = False
 
-# Если выбран Pro, показываем зеленую плашку, иначе серую
-if st.session_state.is_pro:
-    st.success("⚡ **Pro версия:** Доступны все взрывчатые вещества и экспорт в PDF.")
-else:
-    st.info("🔒 **Free версия:** Доступны только Тротил и Гексоген. Экспорт в PDF заблокирован.")
-    if st.button("💳 Перейти на Pro (990 ₽/мес)"):
-        st.session_state.show_pricing = True
-
 logo_b64 = get_logo_base64()
 
-# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА С ПЕРЕКЛЮЧАТЕЛЕМ ---
+# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА (БЕЗ КНОПОК В HTML) ---
 header_html = f"""
     <style>
     .custom-header {{
@@ -141,22 +133,30 @@ header_html = f"""
         width: 100vw; position: relative; left: 50%; right: 50%;
         margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;
         border-bottom: 1px solid #E2E8F0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        margin-bottom: 10px;
     }}
     .header-left {{ display: flex; align-items: center; gap: 15px; }}
     .logo-img {{ height: 45px; object-fit: contain; max-width: 100%; }}
     .logo-placeholder {{ height: 45px; width: 45px; border-radius: 8px; background-color: #0F172A; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }}
 
-    .header-right {{ display: flex; align-items: center; gap: 20px; }}
-    .header-text {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
-
-    /* Красивые пилюли-переключатели в шапке */
-    .mode-badge {{
-        padding: 5px 15px; border-radius: 50px; font-size: 13px; font-weight: bold; text-decoration: none; transition: all 0.3s;
+    /* Стили для переключателя, который мы нарисуем в Streamlit */
+    div[data-testid="stRadio"] > div {{
+        flex-direction: row;
+        background-color: #F1F5F9;
+        border-radius: 50px;
+        padding: 3px;
+        border: 1px solid #E2E8F0;
     }}
-    .mode-badge.free {{ background-color: #F1F5F9; color: #64748B; border: 1px solid #CBD5E1; }}
-    .mode-badge.free:hover {{ background-color: #E2E8F0; color: #0F172A; }}
-    .mode-badge.pro {{ background-color: #a30106; color: #FFFFFF; border: 1px solid #a30106; box-shadow: 0 2px 4px rgba(163,1,6,0.2); }}
-    .mode-badge.pro:hover {{ background-color: #7d0105; }}
+    div[data-testid="stRadio"] label {{
+        padding: 5px 15px !important;
+        border-radius: 50px !important;
+        cursor: pointer;
+    }}
+    div[data-testid="stRadio"] label[data-checked="true"] {{
+        background-color: #a30106 !important;
+        color: white !important;
+    }}
+    div[data-testid="stRadio"] label > div:first-child {{ display: none !important; }}
     </style>
 
     <div class="custom-header">
@@ -164,14 +164,28 @@ header_html = f"""
             {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
         </div>
         <div class="header-right">
-            <span class="header-text">Инженерный калькулятор</span>
-            <!-- Ссылки-переключатели, они передают параметр в URL -->
-            <a href="?mode=free" target="_self" class="mode-badge {'free' if not st.session_state.is_pro else ''}">Free</a>
-            <a href="?mode=pro" target="_self" class="mode-badge {'pro' if st.session_state.is_pro else ''}">Pro</a>
+            <span style="color: #64748B; font-size: 14px; text-transform: uppercase; font-weight: 600; margin-right: 15px;">Инженерный калькулятор</span>
         </div>
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
+
+# --- ПЕРЕКЛЮЧАТЕЛЬ СРАЗУ ПОД ШАПКОЙ (МГНОВЕННЫЙ) ---
+col_space, col_radio = st.columns([8, 4])
+with col_radio:
+    mode = st.radio(
+        "Тариф:",
+        ["Free", "Pro"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="subscription_mode"
+    )
+
+    # Мгновенно применяем выбор (без перезагрузки страницы)
+    st.session_state.is_pro = (mode == "Pro")
+
+# Небольшой отступ перед контентом
+st.markdown("<br>", unsafe_allow_html=True)
 
 # --- ОБРАБОТКА НАЖАТИЯ НА ПЕРЕКЛЮЧАТЕЛЬ ---
 # Читаем параметры из ссылки (URL) и меняем состояние
