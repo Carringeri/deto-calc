@@ -387,34 +387,34 @@ chart_data = pd.DataFrame({"Расстояние, м": Rs, "ΔP, кПа": dps})
 fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=True)
 
 fig.update_layout(
-    title="   Зависимость избыточного давления от расстояния",
+    title=dict(
+        text="   Зависимость избыточного<br>давления от расстояния", # Разбиваем на 2 строки
+        font=dict(size=14) # Уменьшаем шрифт заголовка
+    ),
     template="streamlit",
     xaxis_title="Расстояние, м",
     yaxis_title="Избыточное давление, кПа",
-    margin=dict(l=20, r=20, t=50, b=20),
-    height=400,
+    margin=dict(l=50, r=15, t=60, b=40), # Увеличили отступ слева (l=50), чтобы ось Y не прилипала
+    height=350, # Уменьшили высоту для мобилок
     paper_bgcolor='#FFFFFF',
     plot_bgcolor='#FFFFFF',
     yaxis2=dict(overlaying='y', side='right', showgrid=False, zeroline=False, visible=False),
-
-    # --- ОТКЛЮЧАЕМ ЗУМ И ПЕРЕТАСКИВАНИЕ ---
-    dragmode=False,  # Запрещаем выделять область
+    dragmode=False
 )
 
 fig.update_yaxes(
     dtick=1,
-    tickfont=dict(size=13),
+    tickfont=dict(size=11), # Чуть уменьшили шрифт цифр
     showgrid=True,
     gridcolor='#E2E8F0',
-    fixedrange=True  # Запрещаем зум по оси Y
+    fixedrange=True
 )
 fig.update_xaxes(
-    tickfont=dict(size=13),
+    tickfont=dict(size=11),
     gridcolor='#E2E8F0',
-    fixedrange=True  # Запрещаем зум по оси X
+    fixedrange=True
 )
 fig.update_traces(line_color='#a30106', line_width=3)
-
 # --- СТИЛИЗАЦИЯ ---
 st.markdown("""
     <style>
