@@ -454,28 +454,26 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# --- МОДАЛЬНОЕ ОКНО С ТАРИФАМИ (ДОЛЖНО БЫТЬ В САМОМ НИЗУ) ---
-@st.dialog("Тарифы DETO-CALC")
+# --- МОДАЛЬНОЕ ОКНО С ТАРИФАМИ ---
+@st.dialog("Подписка DETO-CALC Pro")
 def show_pricing_modal():
-    st.markdown("Выберите подходящий тариф для ваших задач.")
+    st.markdown("### 990 ₽ / мес")
+    st.caption("Полный доступ ко всем возможностям инженерного калькулятора:")
 
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown("### Free")
-        st.markdown("**0 ₽**")
-        st.caption("Базовые функции:\n- Тротил и Гексоген\n- Графики\n- Без PDF")
-        if st.button("Текущий тариф", disabled=True, use_container_width=True):
-            pass
+    # Красивые галочки для преимуществ
+    st.markdown("""
+        * ✅ **Все взрывчатые вещества** (Октоген, ТЭН, Нитроглицерин и др.)
+        * ✅ **Экспорт в PDF** (генерация инженерных отчетов)
+        * ✅ **Интерактивные графики** (расширенная визуализация)
+        * ✅ **Приоритетная поддержка**
+    """)
 
-    with col2:
-        st.markdown("### Pro")
-        st.markdown("**990 ₽ / мес**")
-        st.caption("Полный доступ:\n- Все ВВ\n- Экспорт PDF\n- Расширенные графики")
+    st.markdown("<br>", unsafe_allow_html=True)
 
-        if st.button("Оформить Pro", type="primary", use_container_width=True):
-            st.session_state.is_pro = True  # Включаем Pro
-            st.session_state.show_pricing = False  # Закрываем окно
-            st.rerun()  # Перезагружаем, чтобы применить
-
+    # Кнопка покупки на всю ширину
+    if st.button("Оформить Pro", type="primary", use_container_width=True):
+        st.session_state.is_pro = True  # Включаем Pro
+        st.session_state.show_pricing = False  # Закрываем окно
+        st.rerun()  # Обновляем страницу
 if st.session_state.get("show_pricing", False):
     show_pricing_modal()
