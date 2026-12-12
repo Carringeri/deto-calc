@@ -176,8 +176,9 @@ header_html = f"""
             {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
         </div>
         <div class="header-right">
-            <span class="header-text">Инженерный калькулятор</span>
+                        <span class="header-text">Инженерный калькулятор</span>
             {"" if st.session_state.is_pro else "<a id='pro-btn-link' href='#' class='pro-btn'>Перейти на Pro (990 ₽/мес)</a>"}
+            {"<span style='background-color: #a30106; color: white; padding: 4px 10px; border-radius: 5px; font-weight: bold; font-size: 14px; margin-left: 10px;'>PRO</span>" if st.session_state.is_pro else ""}
         </div>
     </div>
 """
