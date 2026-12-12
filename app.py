@@ -204,9 +204,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# Выводим кнопку (текст внутри кнопки)
-if st.button("?", key="secret_btn"):
-    show_secret_image()
+
 
 # --- ЛОГОТИП И ШАПКА ---
 def get_logo_base64():
