@@ -139,19 +139,6 @@ def get_logo_base64():
         with open("logo.png", "rb") as f:
             return base64.b64encode(f.read()).decode()
     return ""
-
-# --- УПРАВЛЕНИЕ ПОДПИСКОЙ ---
-if 'is_pro' not in st.session_state:
-    st.session_state.is_pro = False
-
-logo_b64 = get_logo_base64()
-
-# --- ЛОГОТИП И ШАПКА ---
-def get_logo_base64():
-    if os.path.exists("logo.png"):
-        with open("logo.png", "rb") as f:
-            return base64.b64encode(f.read()).decode()
-    return ""
 logo_b64 = get_logo_base64()
 
 # Формируем кусочек с логотипом или заглушкой
@@ -205,6 +192,7 @@ header_html = """
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
+
 import streamlit.components.v1 as components
 
 # --- НЕВИДИМЫЙ МОСТ ДЛЯ КНОПКИ В ШАПКЕ ---
