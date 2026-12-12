@@ -492,24 +492,24 @@ st.markdown("""
 
 
 # --- МОДАЛЬНОЕ ОКНО С ТАРИФАМИ ---
-@st.dialog(" ")  # Оставляем заголовок пустым, так как нарисуем свой
+@st.dialog("Подписка DETO-CALC Pro")
 def show_pricing_modal():
-    # Рисуем карточку в стиле ваших метрик
-    st.markdown("""
-        <div style="background-color: #FFFFFF; padding: 20px; border-radius: 8px; border: 1px solid #E2E8F0; border-left: 4px solid #a30106; box-shadow: 0 2px 4px rgba(0,0,0,0.02); margin-bottom: 20px;">
-            <h3 style="margin-top: 0; color: #0F172A; font-size: 20px;">Подписка DETO-CALC Pro</h3>
-            <p style="font-size: 18px; font-weight: bold; color: #a30106; margin-bottom: 15px;">990 ₽ / мес</p>
-            <p style="font-size: 14px; color: #475569; margin-bottom: 10px;">Полный доступ ко всем возможностям:</p>
-            <ul style="font-size: 14px; color: #334155; padding-left: 20px; line-height: 1.6;">
-                <li>Все взрывчатые вещества (Октоген, ТЭН и др.)</li>
-                <li>Экспорт в PDF (генерация отчетов)</li>
-                <li>Приоритетная поддержка</li>
-            </ul>
-        </div>
-    """, unsafe_allow_html=True)
+    st.markdown("### 990 ₽ / мес")
+    st.caption("Полный доступ ко всем возможностям инженерного калькулятора:")
 
-    # Кнопка покупки
+    # Красивые галочки для преимуществ
+    st.markdown("""
+        * ✅ **Все взрывчатые вещества** (Октоген, ТЭН, Нитроглицерин и др.)
+        * ✅ **Экспорт в PDF** (генерация инженерных отчетов)
+        * ✅ **Приоритетная поддержка**
+    """)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    # Кнопка покупки на всю ширину
     if st.button("Оформить Pro", type="primary", use_container_width=True):
         st.session_state.is_pro = True  # Включаем Pro
         st.session_state.show_pricing = False  # Закрываем окно
         st.rerun()  # Обновляем страницу
+if st.session_state.get("show_pricing", False):
+    show_pricing_modal()
