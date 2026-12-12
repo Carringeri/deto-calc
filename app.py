@@ -330,7 +330,7 @@ chart_data = pd.DataFrame({"Расстояние, м": Rs, "ΔP, кПа": dps})
 fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=True)
 
 fig.update_layout(
-    title="Зависимость избыточного давления от расстояния",
+    title="  Зависимость избыточного давления от расстояния",
     template="streamlit",
     xaxis_title="Расстояние, м",
     yaxis_title="Избыточное давление, кПа",
