@@ -161,6 +161,7 @@ else:
 # Собираем финальный HTML без f-строки, чтобы избежать ошибок со скобками
 header_html = """
     <style>
+    /* --- СТИЛИ ДЛЯ ПК --- */
     .custom-header {
         display: flex; align-items: center; justify-content: space-between;
         background-color: #FFFFFF; padding: 15px 40px;
@@ -172,17 +173,38 @@ header_html = """
     .header-left { display: flex; align-items: center; gap: 15px; }
     .logo-img { height: 45px; object-fit: contain; max-width: 100%; }
     .logo-placeholder { height: 45px; width: 45px; border-radius: 8px; background-color: #0F172A; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+
     .header-right { display: flex; align-items: center; gap: 20px; }
     .header-text { color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
     .pro-btn {
         background-color: #a30106; color: white !important; text-decoration: none !important;
         padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: bold; 
         box-shadow: 0 2px 4px rgba(163,1,6,0.2); transition: all 0.3s ease; display: inline-block;
+        white-space: nowrap; /* Запрещаем тексту переноситься на новую строку */
     }
     .pro-btn:hover { background-color: #7d0105; }
     .pro-badge {
         background-color: #a30106; color: white; padding: 4px 12px; border-radius: 5px; 
         font-weight: bold; font-size: 14px; margin-left: 10px; display: inline-block;
+    }
+
+    /* --- СТИЛИ ДЛЯ ТЕЛЕФОНОВ (Ширина меньше 768px) --- */
+    @media (max-width: 768px) {
+        .custom-header {
+            padding: 10px 15px; /* Уменьшаем отступы */
+        }
+        .header-text {
+            display: none; /* Прячем текст "Инженерный калькулятор" */
+        }
+        .logo-img {
+            height: 35px; /* Уменьшаем логотип */
+        }
+        .pro-btn {
+            padding: 6px 10px; /* Делаем кнопку компактнее */
+            font-size: 11px; /* Уменьшаем шрифт */
+            white-space: nowrap; /* Текст строго в одну строку */
+        }
     }
     </style>
 
