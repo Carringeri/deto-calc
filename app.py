@@ -609,3 +609,39 @@ def show_pricing_modal():
         st.rerun()  # Обновляем страницу
 if st.session_state.get("show_pricing", False):
     show_pricing_modal()
+
+
+
+
+# --- СЕКРЕТНАЯ КНОПКА И ОКНО С КАРТИНКОЙ ---
+
+# 1. Создаем функцию для модального окна с картинкой
+@st.dialog(" ") # Оставляем заголовок пустым для красоты
+def show_secret_image():
+    # Проверяем, есть ли файл, чтобы не было ошибки
+    if os.path.exists("secret.png"):
+        st.image("secret.png", use_container_width=True)
+    else:
+        st.error("Картинка secret.png не найдена в папке проекта!")
+
+# 2. Создаем невидимую кнопку
+# Используем CSS, чтобы сделать её прозрачной и положить в левый нижний угол
+st.markdown("""
+    <style>
+    /* Стили для невидимой кнопки */
+    div.stButton > button[key="secret_btn"] {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        width: 50px;
+        height: 50px;
+        opacity: 0; /* Полная прозрачность */
+        z-index: 9999;
+        cursor: default;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# Выводим кнопку (текст не важен, так как она прозрачная)
+if st.button("Секрет", key="secret_btn"):
+    show_secret_image()
