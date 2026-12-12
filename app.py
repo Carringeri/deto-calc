@@ -131,27 +131,40 @@ st.markdown('<div style="padding: 0 3rem;">', unsafe_allow_html=True)
 
 df = pd.read_csv("data/explosives.csv")
 
-# --- ОГРАНИЧЕНИЕ ДЛЯ FREE-ВЕРСИИ ---
-if not st.session_state.is_pro:
-    free_explosives = ["Тротил", "Гексоген"]
-    df_display = df[df["name"].isin(free_explosives)]
-else:
-    df_display = df
-
 col1, col2 = st.columns(2)
 with col1:
     st.markdown("#### Параметры заряда")
-    name = st.selectbox("Взрывчатое вещество", df_display["name"])
-    row = df_display[df_display["name"] == name].iloc[0]
+
+    # Создаем список всех ВВ. Если Free-версия, добавляем замочки
+    if not st.session_state.is_pro:
+        options = []
+        for index, row_data in df.iterrows():
+            if row_data["name"] in ["Тротил", "Гексоген"]:
+                options.append(row_data["name"])
+            else:
+                options.append(f"🔒 {row_data['name']} (Pro)")
+    else:
+        options = df["name"].tolist()
+
+    # Выводим selectbox с нашим списком
+    selected_option = st.selectbox("Взрывчатое вещество", options)
+
+    # Проверяем, не выбрал ли пользователь заблокированный пункт
+    if "🔒" in selected_option:
+        st.warning(
+            "⚠️ Это взрывчатое вещество доступно только в Pro-версии. Выберите Тротил или Гексоген (или включите Pro-режим).")
+        name = "Тротил"  # Принудительно ставим Тротил для расчетов
+    else:
+        name = selected_option.replace(" (Pro)", "")
+
+    # Берем строку с данными
+    row = df[df["name"] == name].iloc[0]
     mass = st.number_input("Масса заряда, кг", 0.1, 1000.0, 5.0, step=1.0)
 
 with col2:
     st.markdown("#### Условия среды")
     rho = st.slider("Плотность заряда, г/см³", 0.8, float(row["rho_max"]), float(row["rho_max"]))
     R = st.slider("Расстояние от центра, м", 1.0, 200.0, 20.0, step=1.0)
-D, P = kamlet_jacobs(rho, row["Q_cal_g"], row["N"], row["M"])
-q = tnt_equivalent(mass, row["Q_cal_g"])
-dp_at_R = sadovsky_dp_kpa(R, q)
 
 st.markdown("<br>", unsafe_allow_html=True)
 st.markdown("#### Результаты расчета")
