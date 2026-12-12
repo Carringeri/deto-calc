@@ -178,20 +178,6 @@ header_html = f"""
 """
 st.markdown(header_html, unsafe_allow_html=True)
 
-# --- ПЕРЕКЛЮЧАТЕЛЬ СРАЗУ ПОД ШАПКОЙ (МГНОВЕННЫЙ) ---
-col_space, col_radio = st.columns([8, 4])
-with col_radio:
-    mode = st.radio(
-        "Тариф:",
-        ["Free", "Pro"],
-        horizontal=True,
-        label_visibility="collapsed",
-        key="subscription_mode"
-    )
-
-    # Мгновенно применяем выбор (без перезагрузки страницы)
-    st.session_state.is_pro = (mode == "Pro")
-
 # Небольшой отступ перед контентом
 st.markdown("<br>", unsafe_allow_html=True)
 
