@@ -122,6 +122,14 @@ def get_logo_base64():
 if 'is_pro' not in st.session_state:
     st.session_state.is_pro = False
 
+# Если Free-версия — показываем кнопку покупки
+if not st.session_state.is_pro:
+    col1, col2 = st.columns([3, 7])
+    with col1:
+        if st.button("💳 Перейти на Pro (990 ₽/мес)", type="primary"):
+            st.session_state.show_pricing = True
+            st.rerun()
+
 logo_b64 = get_logo_base64()
 
 # --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА (БЕЗ КНОПОК В HTML) ---
@@ -443,10 +451,10 @@ def show_pricing_modal():
         st.caption("Полный доступ:\n- Все ВВ\n- Экспорт PDF\n- Расширенные графики")
 
         if st.button("Оформить Pro", type="primary", use_container_width=True):
-            st.session_state.show_pricing = False  # Закрываем окно
-            st.toast("Демо-режим: включите Pro с помощью тумблера на главном экране!", icon="⚡")
+            st.session_state.is_pro = True
+            st.session_state.show_pricing = False
+            st.rerun()
 
 
-# Вызов окна
 if st.session_state.get("show_pricing", False):
     show_pricing_modal()
