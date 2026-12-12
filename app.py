@@ -170,11 +170,6 @@ st.markdown("""
             padding: 6px 10px !important;
         }
     }
-    </style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-    <style>
     /* Стили для видимой кнопки в углу */
     div.stButton > button[key="secret_btn"] {
         position: fixed;
@@ -199,9 +194,10 @@ st.markdown("""
     div.stButton > button[key="secret_btn"]:hover {
         transform: scale(1.1);
         background-color: #7d0105;
-    }
     </style>
 """, unsafe_allow_html=True)
+
+
 
 
 
