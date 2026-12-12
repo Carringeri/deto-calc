@@ -246,21 +246,47 @@ header_html = """
         font-weight: bold; font-size: 14px; margin-left: 10px; display: inline-block;
     }
 
-    /* --- СТИЛИ ДЛЯ ТЕЛЕФОНОВ (Ширина меньше 768px) --- */
+        /* --- СТИЛИ ДЛЯ ТЕЛЕФОНОВ (Ширина меньше 768px) --- */
     @media (max-width: 768px) {
+        /* Стили для шапки */
         .custom-header {
-            padding: 10px 15px; /* Уменьшаем отступы */
+            padding: 10px 15px; 
         }
         .header-text {
-            display: none; /* Прячем текст "Инженерный калькулятор" */
+            display: none; 
         }
         .logo-img {
-            height: 35px; /* Уменьшаем логотип */
+            height: 35px; 
         }
         .pro-btn {
-            padding: 6px 10px; /* Делаем кнопку компактнее */
-            font-size: 11px; /* Уменьшаем шрифт */
-            white-space: nowrap; /* Текст строго в одну строку */
+            padding: 6px 10px; 
+            font-size: 11px; 
+            white-space: nowrap; 
+        }
+
+        /* --- ДОБАВЛЯЕМ АДАПТАЦИЮ ДЛЯ КАРТОЧЕК И ГРАФИКА --- */
+        
+        /* Уменьшаем отступы по бокам */
+        .block-container {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            padding-top: 1rem !important;
+        }
+        
+        /* Делаем карточки компактнее */
+        .metric-card {
+            padding: 10px !important;
+        }
+        .metric-card p:first-child {
+            font-size: 10px !important; /* Мелкий текст (название метрики) */
+        }
+        .metric-card p:last-child {
+            font-size: 20px !important; /* Крупные цифры */
+        }
+
+        /* Делаем график чуть ниже на телефоне */
+        div[data-testid="stPlotlyChart"] {
+            height: 350px !important;
         }
     }
     </style>
@@ -388,14 +414,15 @@ fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=T
 
 fig.update_layout(
     title=dict(
-        text="   Зависимость избыточного<br>   давления от расстояния", # Разбиваем на 2 строки
-        font=dict(size=14) # Уменьшаем шрифт заголовка
+        text="   Зависимость избыточного давления от расстояния", # Вернули в одну строку для ПК
+        font=dict(size=16)
     ),
     template="streamlit",
     xaxis_title="Расстояние, м",
     yaxis_title="Избыточное давление, кПа",
-    margin=dict(l=50, r=15, t=60, b=40), # Увеличили отступ слева (l=50), чтобы ось Y не прилипала
-    height=350, # Уменьшили высоту для мобилок
+    # Используем автоподстройку отступов
+    margin=dict(l=60, r=20, t=50, b=40),
+    height=450, # Вернули нормальную высоту для ПК
     paper_bgcolor='#FFFFFF',
     plot_bgcolor='#FFFFFF',
     yaxis2=dict(overlaying='y', side='right', showgrid=False, zeroline=False, visible=False),
