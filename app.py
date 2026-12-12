@@ -335,8 +335,8 @@ fig.update_layout(
     xaxis_title="Расстояние, м",
     yaxis_title="Избыточное давление, кПа",
     margin=dict(l=20, r=20, t=50, b=20),
-    height=400,
-    paper_bgcolor='rgba(0,0,0,0)',  # Прозрачный фон, чтобы работал CSS
+    height=400, # Фиксируем высоту
+    paper_bgcolor='rgba(0,0,0,0)',
     plot_bgcolor='rgba(0,0,0,0)'
 )
 
@@ -344,17 +344,16 @@ fig.update_yaxes(dtick=1, tickfont=dict(size=13), showgrid=True, gridcolor='#E2E
 fig.update_xaxes(tickfont=dict(size=13), gridcolor='#E2E8F0')
 fig.update_traces(line_color='#a30106', line_width=3)
 
-# --- МАГИЯ CSS: ДЕЛАЕМ ИЗ ГРАФИКА КАРТОЧКУ ---
+# --- МАГИЯ CSS (БЕЗ PADDING) ---
 st.markdown("""
     <style>
-    /* Находим контейнер графика и применяем стили как у карточек */
     div[data-testid="stPlotlyChart"] {
-        background-color: #F8FAFC; /* Светло-серый фон как у карточек */
-        border-radius: 8px; /* Скругление */
-        border: 1px solid #E2E8F0; /* Серая рамка */
-        border-left: 4px solid #a30106; /* Красная полоса слева (как на фото) */
-        box-shadow: 0 2px 4px rgba(0,0,0,0.02); /* Легкая тень */
-        padding: 10px; /* Внутренний отступ */
+        background-color: #F8FAFC;
+        border-radius: 8px;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #a30106;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        /* Убрали padding, чтобы не было скролла */
         margin-bottom: 20px;
     }
     </style>
