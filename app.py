@@ -358,11 +358,16 @@ def show_pricing_modal():
 
         # Вот здесь происходит магия
         if st.button("Оформить Pro", type="primary", use_container_width=True):
-            st.session_state.is_pro = True  # Включаем Pro
-            st.session_state.show_pricing = False  # Закрываем окно
-            st.rerun()  # Перезагружаем страницу
+            st.session_state.is_pro = True
+            st.session_state.show_pricing = False
 
 
 # Вызов окна
 if st.session_state.get("show_pricing", False):
     show_pricing_modal()
+
+# Если флаг show_pricing сбросился (нажали кнопку),
+# но мы всё еще на странице - принудительно перезапускаем
+if not st.session_state.get("show_pricing", True) and st.session_state.is_pro:
+    # Небольшая хитрость: просто даем Streamlit завершить цикл
+    pass
