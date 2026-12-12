@@ -107,6 +107,24 @@ st.markdown("""
         background-color: #a30106 !important; /* Ваш фирменный красный */
         box-shadow: 0 2px 4px rgba(163, 1, 6, 0.3);
     }
+    
+        .pro-btn {
+        background-color: #a30106; 
+        color: white !important; /* Принудительно делаем текст белым */
+        text-decoration: none !important; /* Убираем подчеркивание */
+        padding: 8px 16px; 
+        border-radius: 50px; 
+        font-size: 13px; 
+        font-weight: bold; 
+        box-shadow: 0 2px 4px rgba(163,1,6,0.2);
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+    .pro-btn:hover { 
+        background-color: #7d0105; 
+        color: white !important; 
+        text-decoration: none !important;
+    }
     </style>
 """, unsafe_allow_html=True)
 
