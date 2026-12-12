@@ -146,10 +146,62 @@ if 'is_pro' not in st.session_state:
 
 logo_b64 = get_logo_base64()
 
-# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА (БЕЗ КНОПОК В HTML) ---
+# --- ЛОГОТИП И ШАПКА ---
+def get_logo_base64():
+    if os.path.exists("logo.png"):
+        with open("logo.png", "rb") as f:
+            return base64.b64encode(f.read()).decode()
+    return ""
+logo_b64 = get_logo_base64()
+
+# Формируем кусочек с логотипом или заглушкой
+if logo_b64:
+    logo_html = f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>"
+else:
+    logo_html = "<div class='logo-placeholder'>DC</div>"
+
+# Формируем кусочек с кнопкой (если не Pro)
+if st.session_state.is_pro:
+    btn_html = "<span class='pro-badge'>PRO</span>"
+else:
+    btn_html = "<a id='pro-btn-link' href='#' class='pro-btn'>Перейти на Pro (990 ₽/мес)</a>"
+
+# Собираем финальный HTML без f-строки, чтобы избежать ошибок со скобками
 header_html = """
-    <div style="background-color: #FFFFFF; padding: 15px; border-bottom: 1px solid #E2E8F0;">
-        <span style="font-weight: bold; font-size: 20px; color: #0F172A;">DETO-CALC</span>
+    <style>
+    .custom-header {
+        display: flex; align-items: center; justify-content: space-between;
+        background-color: #FFFFFF; padding: 15px 40px;
+        width: 100vw; position: relative; left: 50%; right: 50%;
+        margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;
+        border-bottom: 1px solid #E2E8F0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        margin-bottom: 20px;
+    }
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .logo-img { height: 45px; object-fit: contain; max-width: 100%; }
+    .logo-placeholder { height: 45px; width: 45px; border-radius: 8px; background-color: #0F172A; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+    .header-right { display: flex; align-items: center; gap: 20px; }
+    .header-text { color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .pro-btn {
+        background-color: #a30106; color: white !important; text-decoration: none !important;
+        padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: bold; 
+        box-shadow: 0 2px 4px rgba(163,1,6,0.2); transition: all 0.3s ease; display: inline-block;
+    }
+    .pro-btn:hover { background-color: #7d0105; }
+    .pro-badge {
+        background-color: #a30106; color: white; padding: 4px 12px; border-radius: 5px; 
+        font-weight: bold; font-size: 14px; margin-left: 10px; display: inline-block;
+    }
+    </style>
+
+    <div class="custom-header">
+        <div class="header-left">
+            """ + logo_html + """
+        </div>
+        <div class="header-right">
+            <span class="header-text">Инженерный калькулятор</span>
+            """ + btn_html + """
+        </div>
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
