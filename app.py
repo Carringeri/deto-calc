@@ -353,9 +353,8 @@ st.markdown("<br><br>", unsafe_allow_html=True)
 if st.session_state.is_pro:
     # В Pro-версии показываем кнопку
     if st.button("Сформировать инженерный отчет (PDF)", type="primary"):
-        # (Здесь должен быть ваш код генерации PDF, который начинается с try: и заканчивается st.download_button)
-        # Если вы его случайно удалили, я привел его ниже:
 
+        # --- 1. ГРАФИК ДЛЯ PDF ---
         try:
             font_path = matplotlib.get_data_path() + '/fonts/ttf/DejaVuSans.ttf'
             pdfmetrics.registerFont(TTFont('DejaVu', font_path))
@@ -363,7 +362,6 @@ if st.session_state.is_pro:
         except:
             font_name = 'Helvetica'
 
-        # График для PDF
         fig_pdf, ax = plt.subplots(figsize=(8, 4))
         ax.plot(Rs, dps, color='#a30106', linewidth=2)
         ax.set_yscale('log')
@@ -384,11 +382,12 @@ if st.session_state.is_pro:
         plt.close(fig_pdf)
         img_buf.seek(0)
 
-        # Создание PDF
+        # --- 2. СОЗДАНИЕ PDF ---
         buf = io.BytesIO()
         c = canvas.Canvas(buf, pagesize=A4)
         width, height = A4
 
+        # Шапка PDF
         c.setFillColorRGB(0.64, 0.0, 0.02)
         c.rect(0, height - 10, width, 10, fill=1, stroke=0)
         if os.path.exists("logo.png"):
@@ -397,10 +396,12 @@ if st.session_state.is_pro:
             except:
                 pass
 
+        # Заголовок
         c.setFillColorRGB(0.1, 0.1, 0.1)
         c.setFont(font_name, 16)
         c.drawString(40, height - 110, "Отчет: Экспресс-оценка параметров взрыва")
 
+        # Дата
         c.setFont(font_name, 10)
         c.setFillColorRGB(0.4, 0.4, 0.4)
         import datetime
@@ -411,6 +412,7 @@ if st.session_state.is_pro:
         c.setStrokeColorRGB(0.8, 0.8, 0.8)
         c.line(40, height - 140, width - 40, height - 140)
 
+        # Блок Исходные данные
         c.setFillColorRGB(0, 0, 0)
         c.setFont(font_name, 12)
         c.drawString(40, height - 175, "1. ИСХОДНЫЕ ДАННЫЕ:")
@@ -419,6 +421,7 @@ if st.session_state.is_pro:
         c.drawString(50, height - 210, f"• Масса заряда: {mass} кг")
         c.drawString(50, height - 225, f"• Плотность заряда: {rho:.2f} г/см³")
 
+        # Блок Результаты
         c.setFont(font_name, 12)
         c.drawString(40, height - 265, "2. РЕЗУЛЬТАТЫ РАСЧЕТА:")
         c.setFont(font_name, 11)
@@ -426,17 +429,20 @@ if st.session_state.is_pro:
         c.drawString(50, height - 300, f"• Давление Чепмена - Жуге: {P:.0f} кбар")
         c.drawString(50, height - 315, f"• Тротиловый эквивалент: {q:.1f} кг")
 
+        # Главный результат (в красной рамке)
         c.setStrokeColorRGB(0.64, 0.0, 0.02)
         c.setLineWidth(1.5)
         c.rect(40, height - 360, 510, 30, fill=0, stroke=1)
         c.setFont(font_name, 12)
         c.drawString(50, height - 350, f"Избыточное давление на R = {R:.0f} м: {dp_at_R:.1f} кПа")
 
+        # График
         c.setFillColorRGB(0, 0, 0)
         c.setFont(font_name, 12)
         c.drawString(40, height - 400, "3. ГРАФИЧЕСКАЯ ЗАВИСИМОСТЬ:")
         c.drawImage(ImageReader(img_buf), 45, height - 680, width=500, height=280)
 
+        # Подвал PDF
         c.setStrokeColorRGB(0.8, 0.8, 0.8)
         c.line(40, 60, width - 40, 60)
         c.setFont(font_name, 9)
