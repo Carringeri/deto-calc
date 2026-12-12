@@ -328,25 +328,53 @@ dps = [sadovsky_dp_kpa(r, q) for r in Rs]
 chart_data = pd.DataFrame({"Расстояние, м": Rs, "ΔP, кПа": dps})
 
 fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=True)
+
 fig.update_layout(
     title="Зависимость избыточного давления от расстояния",
     template="streamlit",
     xaxis_title="Расстояние, м",
     yaxis_title="Избыточное давление, кПа",
-    margin=dict(l=40, r=40, t=50, b=40),
-    height=400,
-    paper_bgcolor='rgba(255,255,255,1)',
-    plot_bgcolor='rgba(255,255,255,1)'
+    margin=dict(l=20, r=20, t=50, b=20), # Уменьшили отступы по бокам
+    height=450,
+    paper_bgcolor='rgba(0,0,0,0)',  # Делаем внешний фон прозрачным
+    plot_bgcolor='rgba(0,0,0,0)'    # Делаем фон внутри прозрачным
 )
-fig.update_yaxes(dtick=1, tickfont=dict(size=13), showgrid=True)
-fig.update_xaxes(tickfont=dict(size=13))
+
+# Настраиваем оси, чтобы они не сливались с фоном
+fig.update_yaxes(
+    dtick=1,
+    tickfont=dict(size=13),
+    showgrid=True,
+    gridcolor='#E2E8F0',
+    showline=True,
+    linecolor='#CBD5E1'
+)
+fig.update_xaxes(
+    tickfont=dict(size=13),
+    gridcolor='#E2E8F0',
+    showline=True,
+    linecolor='#CBD5E1'
+)
 fig.update_traces(line_color='#a30106', line_width=3)
 
-# Выводим график (без оберток div)
+# --- ОБЕРТКА ЧЕРЕЗ CSS (Добавляет тень и рамку вокруг графика) ---
+st.markdown("""
+    <style>
+    /* Находим контейнер с графиком и добавляем ему стили карточки */
+    div[data-testid="stPlotlyChart"] {
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        border: 1px solid #E2E8F0;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# Выводим сам график
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 'showTips': False}, key="main_chart")
 
 st.markdown("<br>", unsafe_allow_html=True)
-
 # --- БЛОК ЭКСПОРТА PDF ---
 st.markdown("<br><br>", unsafe_allow_html=True)
 
