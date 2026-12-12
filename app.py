@@ -214,10 +214,6 @@ if st.button("Открыть тарифы", key="hidden_pricing_btn"):
     st.session_state.show_pricing = True
     st.rerun()
 
-# --- ВЫЗОВ ОКНА С ТАРИФАМИ ---
-if st.session_state.get("show_pricing", False):
-    show_pricing_modal()
-
 # Небольшой отступ перед контентом
 st.markdown("<br>", unsafe_allow_html=True)
 
