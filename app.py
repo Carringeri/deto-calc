@@ -326,12 +326,11 @@ st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 
 st.markdown("<br>", unsafe_allow_html=True)
 
 # --- БЛОК ЭКСПОРТА PDF ---
-if st.session_state.is_pro:
-    if st.button("Сформировать инженерный отчет (PDF)"):
-        import datetime
-        from reportlab.lib import colors
-        from reportlab.lib.units import mm
+st.markdown("<br>", unsafe_allow_html=True)
 
+if st.session_state.is_pro:
+    # В Pro-версии показываем кнопку
+    if st.button("Сформировать инженерный отчет (PDF)"):
         try:
             font_path = matplotlib.get_data_path() + '/fonts/ttf/DejaVuSans.ttf'
             pdfmetrics.registerFont(TTFont('DejaVu', font_path))
@@ -339,9 +338,9 @@ if st.session_state.is_pro:
         except:
             font_name = 'Helvetica'
 
-        # --- 1. ГРАФИК (адаптирован под PDF) ---
+        # --- 1. ГРАФИК ДЛЯ PDF ---
         fig_pdf, ax = plt.subplots(figsize=(8, 4))
-        ax.plot(Rs, dps, color='#a30106', linewidth=2)  # Сделали линию фирменного красного цвета
+        ax.plot(Rs, dps, color='#a30106', linewidth=2)
         ax.set_yscale('log')
         ax.set_ylim(1, max(dps) * 2)
         ax.set_title("Зависимость избыточного давления от расстояния", fontname=font_name, fontsize=12)
@@ -356,7 +355,7 @@ if st.session_state.is_pro:
         ax.grid(False, which="minor")
 
         img_buf = io.BytesIO()
-        plt.savefig(img_buf, format='png', dpi=200, bbox_inches='tight')  # Подняли качество до 200 dpi
+        plt.savefig(img_buf, format='png', dpi=200, bbox_inches='tight')
         plt.close(fig_pdf)
         img_buf.seek(0)
 
@@ -365,38 +364,31 @@ if st.session_state.is_pro:
         c = canvas.Canvas(buf, pagesize=A4)
         width, height = A4
 
-        # --- 3. ШАПКА ---
-        # Фирменная красная полоса
+        # Шапка
         c.setFillColorRGB(0.64, 0.0, 0.02)
         c.rect(0, height - 10, width, 10, fill=1, stroke=0)
-
-        # Логотип
         if os.path.exists("logo.png"):
             try:
                 c.drawImage("logo.png", 40, height - 80, width=160, height=50, preserveAspectRatio=True, mask='auto')
             except:
                 pass
 
-        # Заголовок
         c.setFillColorRGB(0.1, 0.1, 0.1)
         c.setFont(font_name, 16)
         c.drawString(40, height - 110, "Отчет: Экспресс-оценка параметров взрыва")
 
-        # Дата генерации
         c.setFont(font_name, 10)
         c.setFillColorRGB(0.4, 0.4, 0.4)
+        import datetime
+
         current_date = datetime.datetime.now().strftime("%d.%m.%Y")
         c.drawString(40, height - 125, f"Дата генерации: {current_date}")
 
-        # Разделительная линия
         c.setStrokeColorRGB(0.8, 0.8, 0.8)
-        c.setLineWidth(1)
         c.line(40, height - 140, width - 40, height - 140)
 
-        # --- 4. ДАННЫЕ ---
+        # Данные
         c.setFillColorRGB(0, 0, 0)
-
-        # Блок 1
         c.setFont(font_name, 12)
         c.drawString(40, height - 175, "1. ИСХОДНЫЕ ДАННЫЕ:")
         c.setFont(font_name, 11)
@@ -404,7 +396,6 @@ if st.session_state.is_pro:
         c.drawString(50, height - 210, f"• Масса заряда: {mass} кг")
         c.drawString(50, height - 225, f"• Плотность заряда: {rho:.2f} г/см³")
 
-        # Блок 2
         c.setFont(font_name, 12)
         c.drawString(40, height - 265, "2. РЕЗУЛЬТАТЫ РАСЧЕТА:")
         c.setFont(font_name, 11)
@@ -412,25 +403,19 @@ if st.session_state.is_pro:
         c.drawString(50, height - 300, f"• Давление Чепмена - Жуге: {P:.0f} кбар")
         c.drawString(50, height - 315, f"• Тротиловый эквивалент: {q:.1f} кг")
 
-        # Блок 3 (Главный результат - в рамке)
-        c.setStrokeColorRGB(0.64, 0.0, 0.02)  # Фирменный красный
+        c.setStrokeColorRGB(0.64, 0.0, 0.02)
         c.setLineWidth(1.5)
         c.rect(40, height - 360, 510, 30, fill=0, stroke=1)
         c.setFont(font_name, 12)
         c.drawString(50, height - 350, f"Избыточное давление на R = {R:.0f} м: {dp_at_R:.1f} кПа")
 
-        # --- 5. ГРАФИК ---
         c.setFillColorRGB(0, 0, 0)
         c.setFont(font_name, 12)
         c.drawString(40, height - 400, "3. ГРАФИЧЕСКАЯ ЗАВИСИМОСТЬ:")
-        # Размещаем график (ширина 500, высота 280, центрируем по ширине A4)
         c.drawImage(ImageReader(img_buf), 45, height - 680, width=500, height=280)
 
-        # --- 6. ПОДВАЛ ---
-        # Рисуем серую линию над подвалом
         c.setStrokeColorRGB(0.8, 0.8, 0.8)
         c.line(40, 60, width - 40, 60)
-
         c.setFont(font_name, 9)
         c.setFillColorRGB(0.5, 0.5, 0.5)
         c.drawString(40, 45, "Документ сформирован автоматически.")
@@ -440,12 +425,14 @@ if st.session_state.is_pro:
 
         c.save()
 
-        st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
+        st.download_button(label="⬇️ Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
                            mime="application/pdf")
 else:
+    # В Free-версии показываем предупреждение
     st.warning("🔒 Экспорт в PDF доступен только в Pro-версии. Оформите подписку за 990 ₽/мес.")
     if st.button("Оформить Pro"):
         st.session_state.show_pricing = True
+        st.rerun()
 
 
 # --- ПОДВАЛ САЙТА ---
