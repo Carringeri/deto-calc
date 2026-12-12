@@ -134,6 +134,42 @@ st.markdown("""
         color: white !important; 
         text-decoration: none !important;
     }
+        /* --- АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ --- */
+    @media (max-width: 768px) {
+        /* Уменьшаем отступы по бокам */
+        .block-container {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            padding-top: 1rem !important;
+        }
+        
+        /* Делаем заголовки чуть меньше */
+        h2, h3 {
+            font-size: 20px !important;
+        }
+        
+        /* Уменьшаем отступы внутри карточек */
+        .metric-card {
+            padding: 10px !important;
+        }
+        .metric-card p:first-child {
+            font-size: 10px !important; /* Мелкий текст (название метрики) */
+        }
+        .metric-card p:last-child {
+            font-size: 20px !important; /* Крупные цифры */
+        }
+
+        /* Делаем график чуть ниже на телефоне */
+        div[data-testid="stPlotlyChart"] {
+            height: 300px !important;
+        }
+
+        /* Уменьшаем кнопку в шапке (на случай если она снова сломается) */
+        .pro-btn {
+            font-size: 11px !important;
+            padding: 6px 10px !important;
+        }
+    }
     </style>
 """, unsafe_allow_html=True)
 
