@@ -174,16 +174,23 @@ header_html = f"""
         </div>
         <div class="header-right">
             <span class="header-text">Инженерный калькулятор</span>
-            {"" if st.session_state.is_pro else "<a href='?show_pricing=true' target='_self' class='pro-btn'>Перейти на Pro (990 ₽/мес)</a>"}
         </div>
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
 
-# --- ЛОВИМ НАЖАТИЕ НА КНОПКУ В ШАПКЕ ---
-if "show_pricing" in st.query_params:
-    st.session_state.show_pricing = True
-    st.query_params.clear()  # Очищаем ссылку, чтобы окно не висело
+# --- КНОПКА PRO (НАТИВНАЯ) ---
+if not st.session_state.is_pro:
+    # Делаем колонки: пустое место слева, кнопка справа
+    col_empty, col_btn = st.columns([8, 2])
+    with col_btn:
+        # Эта кнопка откроет окно без перезагрузки страницы
+        if st.button("Перейти на Pro (990 ₽/мес)", key="header_pro_btn"):
+            st.session_state.show_pricing = True
+
+# --- ВЫЗОВ ОКНА С ТАРИФАМИ ---
+if st.session_state.get("show_pricing", False):
+    show_pricing_modal()
 
 # Небольшой отступ перед контентом
 st.markdown("<br>", unsafe_allow_html=True)
