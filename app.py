@@ -463,7 +463,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# --- МОДАЛЬНОЕ ОКНО С ТАРИФАМИ ---
+# --- МОДАЛЬНОЕ ОКНО С ТАРИФАМИ (ДОЛЖНО БЫТЬ В САМОМ НИЗУ) ---
 @st.dialog("Тарифы DETO-CALC")
 def show_pricing_modal():
     st.markdown("Выберите подходящий тариф для ваших задач.")
@@ -482,10 +482,9 @@ def show_pricing_modal():
         st.caption("Полный доступ:\n- Все ВВ\n- Экспорт PDF\n- Расширенные графики")
 
         if st.button("Оформить Pro", type="primary", use_container_width=True):
-            st.session_state.is_pro = True
-            st.session_state.show_pricing = False
-            st.rerun()
-
+            st.session_state.is_pro = True  # Включаем Pro
+            st.session_state.show_pricing = False  # Закрываем окно
+            st.rerun()  # Перезагружаем, чтобы применить
 
 if st.session_state.get("show_pricing", False):
     show_pricing_modal()
