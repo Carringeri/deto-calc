@@ -336,34 +336,33 @@ fig.update_layout(
     yaxis_title="Избыточное давление, кПа",
     margin=dict(l=20, r=20, t=50, b=20),
     height=400,
-    # ДЕЛАЕМ БЕЛЫЙ ФОН ВНУТРИ PLOTLY
-    plot_bgcolor='#FFFFFF',
-    paper_bgcolor='#FFFFFF',
-    # ДОБАВЛЯЕМ РАМКУ И СКРУГЛЕНИЯ ЧЕРЕЗ PLOTLY
-    shapes=[
-        dict(
-            type="rect",
-            xref="paper", yref="paper",
-            x0=0, y0=0, x1=1, y1=1,
-            line=dict(color="#E2E8F0", width=1),
-            fillcolor="rgba(0,0,0,0)"
-        )
-    ]
+    paper_bgcolor='rgba(0,0,0,0)',  # Прозрачный фон, чтобы работал CSS
+    plot_bgcolor='rgba(0,0,0,0)'
 )
 
-# Настраиваем оси
-fig.update_yaxes(
-    dtick=1, tickfont=dict(size=13), showgrid=True, gridcolor='#F1F5F9', showline=True, linecolor='#CBD5E1'
-)
-fig.update_xaxes(
-    tickfont=dict(size=13), gridcolor='#F1F5F9', showline=True, linecolor='#CBD5E1'
-)
+fig.update_yaxes(dtick=1, tickfont=dict(size=13), showgrid=True, gridcolor='#E2E8F0')
+fig.update_xaxes(tickfont=dict(size=13), gridcolor='#E2E8F0')
 fig.update_traces(line_color='#a30106', line_width=3)
 
-# Выводим график БЕЗ CSS-оберток
+# --- МАГИЯ CSS: ДЕЛАЕМ ИЗ ГРАФИКА КАРТОЧКУ ---
+st.markdown("""
+    <style>
+    /* Находим контейнер графика и применяем стили как у карточек */
+    div[data-testid="stPlotlyChart"] {
+        background-color: #F8FAFC; /* Светло-серый фон как у карточек */
+        border-radius: 8px; /* Скругление */
+        border: 1px solid #E2E8F0; /* Серая рамка */
+        border-left: 4px solid #a30106; /* Красная полоса слева (как на фото) */
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02); /* Легкая тень */
+        padding: 10px; /* Внутренний отступ */
+        margin-bottom: 20px;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# Выводим график
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 'showTips': False}, key="main_chart")
 
-# Добавляем пустое место вместо скролла
 st.markdown("<br>", unsafe_allow_html=True)
 # --- БЛОК ЭКСПОРТА PDF ---
 st.markdown("<br><br>", unsafe_allow_html=True)
