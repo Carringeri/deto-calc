@@ -360,10 +360,9 @@ def show_pricing_modal():
         if st.button("Оформить Pro", type="primary", use_container_width=True):
             st.session_state.is_pro = True  # Включаем Pro
             st.session_state.show_pricing = False  # Закрываем окно
-            st.rerun()  # Принудительно перезагружаем страницу
+            st.rerun()  # Перезагружаем страницу
 
 
 # Вызов окна
 if st.session_state.get("show_pricing", False):
     show_pricing_modal()
-    st.session_state.show_pricing = False
