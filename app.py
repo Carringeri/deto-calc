@@ -462,7 +462,7 @@ st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 
                 key="main_chart")
 
 # --- БЛОК ЭКСПОРТА PDF ---
-st.markdown("<br><br>", unsafe_allow_html=True)
+st.markdown("<br>", unsafe_allow_html=True)
 
 if st.session_state.is_pro:
     # В Pro-версии показываем кнопку
