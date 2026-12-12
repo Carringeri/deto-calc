@@ -164,19 +164,18 @@ header_html = f"""
     .header-right {{ display: flex; align-items: center; gap: 20px; }}
     .header-text {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
     .pro-btn {{
-        background-color: #a30106; color: white; padding: 8px 16px; 
-        border-radius: 50px; text-decoration: none; font-size: 13px; 
-        font-weight: bold; box-shadow: 0 2px 4px rgba(163,1,6,0.2);
-        transition: all 0.3s ease;
+        background-color: #a30106; color: white !important; text-decoration: none !important;
+        padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: bold; 
+        box-shadow: 0 2px 4px rgba(163,1,6,0.2); transition: all 0.3s ease; display: inline-block;
     }}
-    .pro-btn:hover {{ background-color: #7d0105; color: white; }}
+    .pro-btn:hover {{ background-color: #7d0105; }}
     </style>
 
     <div class="custom-header">
         <div class="header-left">
             {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
         </div>
-                <div class="header-right">
+        <div class="header-right">
             <span class="header-text">Инженерный калькулятор</span>
             {"" if st.session_state.is_pro else "<a id='pro-btn-link' href='#' class='pro-btn'>Перейти на Pro (990 ₽/мес)</a>"}
         </div>
