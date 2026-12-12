@@ -146,11 +146,11 @@ def get_logo_base64():
     return ""
 logo_b64 = get_logo_base64()
 
-# Формируем кусочек с логотипом или заглушкой
+# Формируем кусочек с логотипом (обернутый в ссылку для перезагрузки)
 if logo_b64:
-    logo_html = f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>"
+    logo_html = f"<a href='?reload=true' target='_self'><img src='data:image/png;base64,{logo_b64}' class='logo-img'></a>"
 else:
-    logo_html = "<div class='logo-placeholder'>DC</div>"
+    logo_html = "<a href='?reload=true' target='_self'><div class='logo-placeholder'>DC</div></a>"
 
 # Формируем кусочек с кнопкой (если не Pro)
 if st.session_state.is_pro:
