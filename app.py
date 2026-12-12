@@ -356,11 +356,11 @@ def show_pricing_modal():
         st.markdown("**990 ₽ / мес**")
         st.caption("Полный доступ:\n- Все ВВ\n- Экспорт PDF\n- Расширенные графики")
 
+        # Вот здесь происходит магия
         if st.button("Оформить Pro", type="primary", use_container_width=True):
-            # ДЕМО-АКТИВАЦИЯ (в будущем здесь будет интеграция с ЮKassa)
-            st.session_state.is_pro = True
-            st.session_state.show_pricing = False
-            st.rerun()  # Перезагружаем страницу, чтобы применились изменения
+            st.session_state.is_pro = True  # Включаем Pro
+            st.session_state.show_pricing = False  # Закрываем окно
+            st.rerun()  # Принудительно перезагружаем страницу
 
 
 # Вызов окна
