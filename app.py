@@ -15,6 +15,11 @@ from reportlab.lib.utils import ImageReader
 import matplotlib
 import matplotlib.pyplot as plt
 import plotly.express as px
+# --- ИНИЦИАЛИЗАЦИЯ ПЕРЕМЕННЫХ СЕССИИ ---
+if 'is_pro' not in st.session_state:
+    st.session_state.is_pro = False
+if 'show_pricing' not in st.session_state:
+    st.session_state.show_pricing = False
 
 # --- НАСТРОЙКА СТРАНИЦЫ ---
 st.set_page_config(page_title="DETO-CALC", page_icon="💥", layout="wide", initial_sidebar_state="collapsed")
