@@ -351,41 +351,54 @@ chart_data = pd.DataFrame({"Расстояние, м": Rs, "ΔP, кПа": dps})
 fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=True)
 
 fig.update_layout(
-    title="   Зависимость избыточного давления от расстояния",
+    title="Зависимость избыточного давления от расстояния",
     template="streamlit",
     xaxis_title="Расстояние, м",
     yaxis_title="Избыточное давление, кПа",
     margin=dict(l=20, r=20, t=50, b=20),
     height=400,
-    paper_bgcolor='#FFFFFF', # Фон графика теперь совпадает с фоном карточки
+    paper_bgcolor='#FFFFFF',
     plot_bgcolor='#FFFFFF',
-    # --- ОТКЛЮЧАЕМ ПРАВУЮ ОСЬ, ЧТОБЫ УБРАТЬ СКРОЛЛ ---
-    yaxis2=dict(overlaying='y', side='right', showgrid=False, zeroline=False, visible=False)
+    yaxis2=dict(overlaying='y', side='right', showgrid=False, zeroline=False, visible=False),
+
+    # --- ОТКЛЮЧАЕМ ЗУМ И ПЕРЕТАСКИВАНИЕ ---
+    dragmode=False,  # Запрещаем выделять область
+    hovermode=False  # Отключаем всплывающие подсказки при наведении (опционально)
 )
 
-fig.update_yaxes(dtick=1, tickfont=dict(size=13), showgrid=True, gridcolor='#E2E8F0')
-fig.update_xaxes(tickfont=dict(size=13), gridcolor='#E2E8F0')
+fig.update_yaxes(
+    dtick=1,
+    tickfont=dict(size=13),
+    showgrid=True,
+    gridcolor='#E2E8F0',
+    fixedrange=True  # Запрещаем зум по оси Y
+)
+fig.update_xaxes(
+    tickfont=dict(size=13),
+    gridcolor='#E2E8F0',
+    fixedrange=True  # Запрещаем зум по оси X
+)
 fig.update_traces(line_color='#a30106', line_width=3)
 
-# --- СТИЛИЗАЦИЯ (БЕЗ PADDING И СКРОЛЛА) ---
+# --- СТИЛИЗАЦИЯ ---
 st.markdown("""
     <style>
     div[data-testid="stPlotlyChart"] {
         background-color: #FFFFFF;
         border-radius: 8px;
         border: 1px solid #E2E8F0;
-        border-left: 4px solid #a30106; /* Красная полоса слева */
+        border-left: 4px solid #a30106; 
         box-shadow: 0 2px 4px rgba(0,0,0,0.02);
         margin-bottom: 20px;
-        overflow: hidden; /* ПРИНУДИТЕЛЬНО СКРЫВАЕМ ЛЮБОЙ СКРОЛЛ */
+        overflow: hidden; 
     }
     </style>
 """, unsafe_allow_html=True)
 
 # Выводим график
-st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 'showTips': False}, key="main_chart")
+st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 'showTips': False, 'scrollZoom': False},
+                key="main_chart")
 
-st.markdown("<br>", unsafe_allow_html=True)
 # --- БЛОК ЭКСПОРТА PDF ---
 st.markdown("<br><br>", unsafe_allow_html=True)
 
