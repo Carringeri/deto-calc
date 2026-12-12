@@ -326,11 +326,14 @@ st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 
 st.markdown("<br>", unsafe_allow_html=True)
 
 # --- БЛОК ЭКСПОРТА PDF ---
-st.markdown("<br>", unsafe_allow_html=True)
+st.markdown("<br><br>", unsafe_allow_html=True)
 
 if st.session_state.is_pro:
     # В Pro-версии показываем кнопку
-    if st.button("Сформировать инженерный отчет (PDF)"):
+    if st.button("Сформировать инженерный отчет (PDF)", type="primary"):
+        # (Здесь должен быть ваш код генерации PDF, который начинается с try: и заканчивается st.download_button)
+        # Если вы его случайно удалили, я привел его ниже:
+
         try:
             font_path = matplotlib.get_data_path() + '/fonts/ttf/DejaVuSans.ttf'
             pdfmetrics.registerFont(TTFont('DejaVu', font_path))
@@ -338,7 +341,7 @@ if st.session_state.is_pro:
         except:
             font_name = 'Helvetica'
 
-        # --- 1. ГРАФИК ДЛЯ PDF ---
+        # График для PDF
         fig_pdf, ax = plt.subplots(figsize=(8, 4))
         ax.plot(Rs, dps, color='#a30106', linewidth=2)
         ax.set_yscale('log')
@@ -359,12 +362,11 @@ if st.session_state.is_pro:
         plt.close(fig_pdf)
         img_buf.seek(0)
 
-        # --- 2. СОЗДАНИЕ PDF ---
+        # Создание PDF
         buf = io.BytesIO()
         c = canvas.Canvas(buf, pagesize=A4)
         width, height = A4
 
-        # Шапка
         c.setFillColorRGB(0.64, 0.0, 0.02)
         c.rect(0, height - 10, width, 10, fill=1, stroke=0)
         if os.path.exists("logo.png"):
@@ -387,7 +389,6 @@ if st.session_state.is_pro:
         c.setStrokeColorRGB(0.8, 0.8, 0.8)
         c.line(40, height - 140, width - 40, height - 140)
 
-        # Данные
         c.setFillColorRGB(0, 0, 0)
         c.setFont(font_name, 12)
         c.drawString(40, height - 175, "1. ИСХОДНЫЕ ДАННЫЕ:")
@@ -425,14 +426,13 @@ if st.session_state.is_pro:
 
         c.save()
 
+        # Кнопка скачивания
         st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
                            mime="application/pdf")
+
 else:
     # В Free-версии показываем предупреждение
     st.warning("🔒 Экспорт в PDF доступен только в Pro-версии. Оформите подписку за 990 ₽/мес.")
-    if st.button("Оформить Pro"):
-        st.session_state.show_pricing = True
-        st.rerun()
 
 
 # --- ПОДВАЛ САЙТА ---
