@@ -356,18 +356,11 @@ def show_pricing_modal():
         st.markdown("**990 ₽ / мес**")
         st.caption("Полный доступ:\n- Все ВВ\n- Экспорт PDF\n- Расширенные графики")
 
-        # Вот здесь происходит магия
         if st.button("Оформить Pro", type="primary", use_container_width=True):
-            st.session_state.is_pro = True
-            st.session_state.show_pricing = False
+            st.session_state.show_pricing = False  # Закрываем окно
+            st.toast("Демо-режим: включите Pro с помощью тумблера на главном экране!", icon="⚡")
 
 
 # Вызов окна
 if st.session_state.get("show_pricing", False):
     show_pricing_modal()
-
-# Если флаг show_pricing сбросился (нажали кнопку),
-# но мы всё еще на странице - принудительно перезапускаем
-if not st.session_state.get("show_pricing", True) and st.session_state.is_pro:
-    # Небольшая хитрость: просто даем Streamlit завершить цикл
-    pass
