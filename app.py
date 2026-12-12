@@ -122,14 +122,6 @@ def get_logo_base64():
 if 'is_pro' not in st.session_state:
     st.session_state.is_pro = False
 
-# Если Free-версия — показываем кнопку покупки
-if not st.session_state.is_pro:
-    col1, col2 = st.columns([3, 7])
-    with col1:
-        if st.button("💳 Перейти на Pro (990 ₽/мес)", type="primary"):
-            st.session_state.show_pricing = True
-            st.rerun()
-
 logo_b64 = get_logo_base64()
 
 # --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА (БЕЗ КНОПОК В HTML) ---
@@ -167,12 +159,11 @@ header_html = f"""
     div[data-testid="stRadio"] label > div:first-child {{ display: none !important; }}
     </style>
 
-    <div class="custom-header">
-        <div class="header-left">
-            {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
-        </div>
-        <div class="header-right">
-            <span style="color: #64748B; font-size: 14px; text-transform: uppercase; font-weight: 600; margin-right: 15px;">Инженерный калькулятор</span>
+            <div class="header-right" style="display: flex; align-items: center; gap: 20px;">
+            <span style="color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Инженерный калькулятор</span>
+            
+            <!-- Кнопка Pro (Показывается только если не куплен Pro) -->
+            {"" if st.session_state.is_pro else "<a href='?show_pricing=true' target='_self' style='background-color: #a30106; color: white; padding: 8px 16px; border-radius: 50px; text-decoration: none; font-size: 13px; font-weight: bold; box-shadow: 0 2px 4px rgba(163,1,6,0.2);'>Перейти на Pro (990 ₽/мес)</a>"}
         </div>
     </div>
 """
