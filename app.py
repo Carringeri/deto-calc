@@ -230,7 +230,6 @@ if "mode" in query_params:
     else:
         st.session_state.is_pro = False
 # --- ОСНОВНОЙ КОНТЕНТ (возвращаем отступы) ---
-st.markdown('<div style="padding: 0 3rem;">', unsafe_allow_html=True)
 
 df = pd.read_csv("data/explosives.csv")
 
@@ -314,7 +313,6 @@ st.markdown(
     '<div style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 8px; padding: 10px; background-color: white;">',
     unsafe_allow_html=True)
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 'showTips': False}, key="main_chart")
-st.markdown('</div>', unsafe_allow_html=True)
 
 st.markdown("""
     <div style="background-color: #F1F5F9; padding: 10px 15px; border-radius: 6px; font-size: 13px; color: #475569; margin-top: 10px;">
