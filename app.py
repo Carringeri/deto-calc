@@ -425,7 +425,7 @@ if st.session_state.is_pro:
 
         c.save()
 
-        st.download_button(label="⬇️ Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
+        st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
                            mime="application/pdf")
 else:
     # В Free-версии показываем предупреждение
