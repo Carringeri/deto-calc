@@ -199,14 +199,10 @@ import streamlit.components.v1 as components
 components.html(
     """
     <script>
-    // Находим нашу кнопку в шапке
     const proBtn = window.parent.document.getElementById('pro-btn-link');
-
     if (proBtn) {
         proBtn.addEventListener('click', function(e) {
-            e.preventDefault(); // Отменяем перезагрузку страницы
-
-            // Находим скрытое поле Streamlit и "нажимаем" на него
+            e.preventDefault(); 
             const hiddenBtn = window.parent.document.querySelector('button[kind="secondary"]');
             if (hiddenBtn) {
                 hiddenBtn.click();
