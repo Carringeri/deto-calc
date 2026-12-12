@@ -300,25 +300,15 @@ dps = [sadovsky_dp_kpa(r, q) for r in Rs]
 chart_data = pd.DataFrame({"Расстояние, м": Rs, "ΔP, кПа": dps})
 
 fig = px.line(chart_data, x="Расстояние, м", y="ΔP, кПа", log_y=True)
-fig.update_layout(
-    title="Зависимость избыточного давления от расстояния",
-    template="streamlit", xaxis_title="Расстояние, м", yaxis_title="Избыточное давление, кПа",
-    margin=dict(l=40, r=40, t=50, b=40), height=400,
-    paper_bgcolor='rgba(255,255,255,1)', plot_bgcolor='rgba(255,255,255,1)'
-)
-fig.update_yaxes(dtick=1, tickfont=dict(size=13), showgrid=True)
-fig.update_xaxes(tickfont=dict(size=13))
-fig.update_traces(line_color='#a30106', line_width=3)
+# ... (настройки fig.update_layout ...)
 
-st.markdown(
-    '<div style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 8px; padding: 10px; background-color: white;">',
-    unsafe_allow_html=True)
+# Выводим график (без оберток div)
 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False, 'showTips': False}, key="main_chart")
-st.markdown('</div>', unsafe_allow_html=True)
 
+# Подсказка про приближение
 st.markdown("""
     <div style="background-color: #F1F5F9; padding: 10px 15px; border-radius: 6px; font-size: 13px; color: #475569; margin-top: 10px;">
-        <b>Совет:</b> Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик сбрасывает масштаб.
+        💡 <b>Совет:</b> Вы можете зажать левую кнопку мыши и выделить область на графике для приближения. Двойной клик сбрасывает масштаб.
     </div>
 """, unsafe_allow_html=True)
 
