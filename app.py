@@ -184,7 +184,6 @@ header_html = f"""
             {"" if st.session_state.is_pro else "<a id='pro-btn-link' href='#' class='pro-btn'>Перейти на Pro (990 ₽/мес)</a>"}
             {"<span class='pro-badge'>PRO</span>" if st.session_state.is_pro else ""}
         </div>
-    </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
 import streamlit.components.v1 as components
