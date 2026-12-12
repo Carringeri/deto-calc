@@ -119,21 +119,8 @@ def get_logo_base64():
     return ""
 
 # --- УПРАВЛЕНИЕ ПОДПИСКОЙ ---
-# Инициализируем переменную в памяти, чтобы сайт не сбрасывал её при каждом клике
 if 'is_pro' not in st.session_state:
     st.session_state.is_pro = False
-
-col_space, col_toggle = st.columns([8, 4])
-with col_toggle:
-    # Переключатель режимов
-    mode = st.radio(
-        "Текущий тариф:",
-        ["Free", "Pro"],
-        horizontal=True,
-        label_visibility="collapsed",
-        key="subscription_mode"
-    )
-    st.session_state.is_pro = (mode == "Pro")
 
 # Если выбран Pro, показываем зеленую плашку, иначе серую
 if st.session_state.is_pro:
@@ -145,6 +132,7 @@ else:
 
 logo_b64 = get_logo_base64()
 
+# --- КАСТОМНАЯ БЕЛАЯ ШАПКА САЙТА С ПЕРЕКЛЮЧАТЕЛЕМ ---
 header_html = f"""
     <style>
     .custom-header {{
@@ -157,22 +145,42 @@ header_html = f"""
     .header-left {{ display: flex; align-items: center; gap: 15px; }}
     .logo-img {{ height: 45px; object-fit: contain; max-width: 100%; }}
     .logo-placeholder {{ height: 45px; width: 45px; border-radius: 8px; background-color: #0F172A; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }}
-    .header-right {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
-    @media (max-width: 768px) {{
-        .custom-header {{ justify-content: center; padding: 10px; }}
-        .header-right {{ display: none; }}
-        .logo-img {{ height: 35px; }}
+
+    .header-right {{ display: flex; align-items: center; gap: 20px; }}
+    .header-text {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
+
+    /* Красивые пилюли-переключатели в шапке */
+    .mode-badge {{
+        padding: 5px 15px; border-radius: 50px; font-size: 13px; font-weight: bold; text-decoration: none; transition: all 0.3s;
     }}
+    .mode-badge.free {{ background-color: #F1F5F9; color: #64748B; border: 1px solid #CBD5E1; }}
+    .mode-badge.free:hover {{ background-color: #E2E8F0; color: #0F172A; }}
+    .mode-badge.pro {{ background-color: #a30106; color: #FFFFFF; border: 1px solid #a30106; box-shadow: 0 2px 4px rgba(163,1,6,0.2); }}
+    .mode-badge.pro:hover {{ background-color: #7d0105; }}
     </style>
+
     <div class="custom-header">
         <div class="header-left">
             {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
         </div>
-        <div class="header-right">Инженерный калькулятор</div>
+        <div class="header-right">
+            <span class="header-text">Инженерный калькулятор</span>
+            <!-- Ссылки-переключатели, они передают параметр в URL -->
+            <a href="?mode=free" target="_self" class="mode-badge {'free' if not st.session_state.is_pro else ''}">Free</a>
+            <a href="?mode=pro" target="_self" class="mode-badge {'pro' if st.session_state.is_pro else ''}">Pro</a>
+        </div>
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
 
+# --- ОБРАБОТКА НАЖАТИЯ НА ПЕРЕКЛЮЧАТЕЛЬ ---
+# Читаем параметры из ссылки (URL) и меняем состояние
+query_params = st.query_params
+if "mode" in query_params:
+    if query_params["mode"] == "pro":
+        st.session_state.is_pro = True
+    else:
+        st.session_state.is_pro = False
 # --- ОСНОВНОЙ КОНТЕНТ (возвращаем отступы) ---
 st.markdown('<div style="padding: 0 3rem;">', unsafe_allow_html=True)
 
