@@ -77,6 +77,24 @@ def get_logo_base64():
             return base64.b64encode(f.read()).decode()
     return ""
 
+# --- УПРАВЛЕНИЕ ПОДПИСКОЙ ---
+# Инициализируем переменную в памяти, чтобы сайт не сбрасывал её при каждом клике
+if 'is_pro' not in st.session_state:
+    st.session_state.is_pro = False
+
+col_space, col_toggle = st.columns([8, 4])
+with col_toggle:
+    # Переключатель режимов
+    mode = st.radio("Текущий тариф:", ["Free", "Pro"], horizontal=True, label_visibility="collapsed")
+    st.session_state.is_pro = (mode == "Pro")
+
+# Если выбран Pro, показываем зеленую плашку, иначе серую
+if st.session_state.is_pro:
+    st.success("⚡ **Pro версия:** Доступны все взрывчатые вещества и экспорт в PDF.")
+else:
+    st.info("🔒 **Free версия:** Доступны только Тротил и Гексоген. Экспорт в PDF заблокирован.")
+    if st.button("💳 Перейти на Pro (990 ₽/мес)"):
+        st.session_state.show_pricing = True
 
 logo_b64 = get_logo_base64()
 
@@ -113,18 +131,24 @@ st.markdown('<div style="padding: 0 3rem;">', unsafe_allow_html=True)
 
 df = pd.read_csv("data/explosives.csv")
 
+# --- ОГРАНИЧЕНИЕ ДЛЯ FREE-ВЕРСИИ ---
+if not st.session_state.is_pro:
+    free_explosives = ["Тротил", "Гексоген"]
+    df_display = df[df["name"].isin(free_explosives)]
+else:
+    df_display = df
+
 col1, col2 = st.columns(2)
 with col1:
     st.markdown("#### Параметры заряда")
-    name = st.selectbox("Взрывчатое вещество", df["name"])
-    row = df[df["name"] == name].iloc[0]
+    name = st.selectbox("Взрывчатое вещество", df_display["name"])
+    row = df_display[df_display["name"] == name].iloc[0]
     mass = st.number_input("Масса заряда, кг", 0.1, 1000.0, 5.0, step=1.0)
 
 with col2:
     st.markdown("#### Условия среды")
     rho = st.slider("Плотность заряда, г/см³", 0.8, float(row["rho_max"]), float(row["rho_max"]))
     R = st.slider("Расстояние от центра, м", 1.0, 200.0, 20.0, step=1.0)
-
 D, P = kamlet_jacobs(rho, row["Q_cal_g"], row["N"], row["M"])
 q = tnt_equivalent(mass, row["Q_cal_g"])
 dp_at_R = sadovsky_dp_kpa(R, q)
@@ -181,121 +205,126 @@ st.markdown("""
 st.markdown("<br><br>", unsafe_allow_html=True)
 
 # --- БЛОК ЭКСПОРТА PDF ---
-if st.button("Сформировать инженерный отчет (PDF)"):
-    import datetime
-    from reportlab.lib import colors
-    from reportlab.lib.units import mm
+if st.session_state.is_pro:
+    if st.button("Сформировать инженерный отчет (PDF)"):
+        import datetime
+        from reportlab.lib import colors
+        from reportlab.lib.units import mm
 
-    try:
-        font_path = matplotlib.get_data_path() + '/fonts/ttf/DejaVuSans.ttf'
-        pdfmetrics.registerFont(TTFont('DejaVu', font_path))
-        font_name = 'DejaVu'
-    except:
-        font_name = 'Helvetica'
-
-    # --- 1. ГРАФИК (адаптирован под PDF) ---
-    fig_pdf, ax = plt.subplots(figsize=(8, 4))
-    ax.plot(Rs, dps, color='#a30106', linewidth=2)  # Сделали линию фирменного красного цвета
-    ax.set_yscale('log')
-    ax.set_ylim(1, max(dps) * 2)
-    ax.set_title("Зависимость избыточного давления от расстояния", fontname=font_name, fontsize=12)
-    ax.set_xlabel("Расстояние, м", fontname=font_name, fontsize=10)
-    ax.set_ylabel("Избыточное давление, кПа (лог. шкала)", fontname=font_name, fontsize=10)
-
-    import matplotlib.ticker as ticker
-
-    ax.yaxis.set_major_locator(ticker.LogLocator(base=10.0, numticks=10))
-    ax.yaxis.set_minor_locator(ticker.NullLocator())
-    ax.grid(True, which="major", linestyle='--', alpha=0.5)
-    ax.grid(False, which="minor")
-
-    img_buf = io.BytesIO()
-    plt.savefig(img_buf, format='png', dpi=200, bbox_inches='tight')  # Подняли качество до 200 dpi
-    plt.close(fig_pdf)
-    img_buf.seek(0)
-
-    # --- 2. СОЗДАНИЕ PDF ---
-    buf = io.BytesIO()
-    c = canvas.Canvas(buf, pagesize=A4)
-    width, height = A4
-
-    # --- 3. ШАПКА ---
-    # Фирменная красная полоса
-    c.setFillColorRGB(0.64, 0.0, 0.02)
-    c.rect(0, height - 10, width, 10, fill=1, stroke=0)
-
-    # Логотип
-    if os.path.exists("logo.png"):
         try:
-            c.drawImage("logo.png", 40, height - 80, width=160, height=50, preserveAspectRatio=True, mask='auto')
+            font_path = matplotlib.get_data_path() + '/fonts/ttf/DejaVuSans.ttf'
+            pdfmetrics.registerFont(TTFont('DejaVu', font_path))
+            font_name = 'DejaVu'
         except:
-            pass
+            font_name = 'Helvetica'
 
-    # Заголовок
-    c.setFillColorRGB(0.1, 0.1, 0.1)
-    c.setFont(font_name, 16)
-    c.drawString(40, height - 110, "Отчет: Экспресс-оценка параметров взрыва")
+        # --- 1. ГРАФИК (адаптирован под PDF) ---
+        fig_pdf, ax = plt.subplots(figsize=(8, 4))
+        ax.plot(Rs, dps, color='#a30106', linewidth=2)  # Сделали линию фирменного красного цвета
+        ax.set_yscale('log')
+        ax.set_ylim(1, max(dps) * 2)
+        ax.set_title("Зависимость избыточного давления от расстояния", fontname=font_name, fontsize=12)
+        ax.set_xlabel("Расстояние, м", fontname=font_name, fontsize=10)
+        ax.set_ylabel("Избыточное давление, кПа (лог. шкала)", fontname=font_name, fontsize=10)
 
-    # Дата генерации
-    c.setFont(font_name, 10)
-    c.setFillColorRGB(0.4, 0.4, 0.4)
-    current_date = datetime.datetime.now().strftime("%d.%m.%Y")
-    c.drawString(40, height - 125, f"Дата генерации: {current_date}")
+        import matplotlib.ticker as ticker
 
-    # Разделительная линия
-    c.setStrokeColorRGB(0.8, 0.8, 0.8)
-    c.setLineWidth(1)
-    c.line(40, height - 140, width - 40, height - 140)
+        ax.yaxis.set_major_locator(ticker.LogLocator(base=10.0, numticks=10))
+        ax.yaxis.set_minor_locator(ticker.NullLocator())
+        ax.grid(True, which="major", linestyle='--', alpha=0.5)
+        ax.grid(False, which="minor")
 
-    # --- 4. ДАННЫЕ ---
-    c.setFillColorRGB(0, 0, 0)
+        img_buf = io.BytesIO()
+        plt.savefig(img_buf, format='png', dpi=200, bbox_inches='tight')  # Подняли качество до 200 dpi
+        plt.close(fig_pdf)
+        img_buf.seek(0)
 
-    # Блок 1
-    c.setFont(font_name, 12)
-    c.drawString(40, height - 175, "1. ИСХОДНЫЕ ДАННЫЕ:")
-    c.setFont(font_name, 11)
-    c.drawString(50, height - 195, f"• Взрывчатое вещество: {name}")
-    c.drawString(50, height - 210, f"• Масса заряда: {mass} кг")
-    c.drawString(50, height - 225, f"• Плотность заряда: {rho:.2f} г/см³")
+        # --- 2. СОЗДАНИЕ PDF ---
+        buf = io.BytesIO()
+        c = canvas.Canvas(buf, pagesize=A4)
+        width, height = A4
 
-    # Блок 2
-    c.setFont(font_name, 12)
-    c.drawString(40, height - 265, "2. РЕЗУЛЬТАТЫ РАСЧЕТА:")
-    c.setFont(font_name, 11)
-    c.drawString(50, height - 285, f"• Скорость детонации: {D:.2f} км/с")
-    c.drawString(50, height - 300, f"• Давление Чепмена - Жуге: {P:.0f} кбар")
-    c.drawString(50, height - 315, f"• Тротиловый эквивалент: {q:.1f} кг")
+        # --- 3. ШАПКА ---
+        # Фирменная красная полоса
+        c.setFillColorRGB(0.64, 0.0, 0.02)
+        c.rect(0, height - 10, width, 10, fill=1, stroke=0)
 
-    # Блок 3 (Главный результат - в рамке)
-    c.setStrokeColorRGB(0.64, 0.0, 0.02)  # Фирменный красный
-    c.setLineWidth(1.5)
-    c.rect(40, height - 360, 510, 30, fill=0, stroke=1)
-    c.setFont(font_name, 12)
-    c.drawString(50, height - 350, f"Избыточное давление на R = {R:.0f} м: {dp_at_R:.1f} кПа")
+        # Логотип
+        if os.path.exists("logo.png"):
+            try:
+                c.drawImage("logo.png", 40, height - 80, width=160, height=50, preserveAspectRatio=True, mask='auto')
+            except:
+                pass
 
-    # --- 5. ГРАФИК ---
-    c.setFillColorRGB(0, 0, 0)
-    c.setFont(font_name, 12)
-    c.drawString(40, height - 400, "3. ГРАФИЧЕСКАЯ ЗАВИСИМОСТЬ:")
-    # Размещаем график (ширина 500, высота 280, центрируем по ширине A4)
-    c.drawImage(ImageReader(img_buf), 45, height - 680, width=500, height=280)
+        # Заголовок
+        c.setFillColorRGB(0.1, 0.1, 0.1)
+        c.setFont(font_name, 16)
+        c.drawString(40, height - 110, "Отчет: Экспресс-оценка параметров взрыва")
 
-    # --- 6. ПОДВАЛ ---
-    # Рисуем серую линию над подвалом
-    c.setStrokeColorRGB(0.8, 0.8, 0.8)
-    c.line(40, 60, width - 40, 60)
+        # Дата генерации
+        c.setFont(font_name, 10)
+        c.setFillColorRGB(0.4, 0.4, 0.4)
+        current_date = datetime.datetime.now().strftime("%d.%m.%Y")
+        c.drawString(40, height - 125, f"Дата генерации: {current_date}")
 
-    c.setFont(font_name, 9)
-    c.setFillColorRGB(0.5, 0.5, 0.5)
-    c.drawString(40, 45, "Документ сформирован автоматически.")
-    c.drawString(40, 30, "DETO-CALC © 2026. Все расчеты носят оценочный характер.")
-    c.drawRightString(width - 40, 45, "Инженерный калькулятор физики взрыва")
-    c.drawRightString(width - 40, 30, "deto-calc.streamlit.app")
+        # Разделительная линия
+        c.setStrokeColorRGB(0.8, 0.8, 0.8)
+        c.setLineWidth(1)
+        c.line(40, height - 140, width - 40, height - 140)
 
-    c.save()
+        # --- 4. ДАННЫЕ ---
+        c.setFillColorRGB(0, 0, 0)
 
-    st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
-                       mime="application/pdf")
+        # Блок 1
+        c.setFont(font_name, 12)
+        c.drawString(40, height - 175, "1. ИСХОДНЫЕ ДАННЫЕ:")
+        c.setFont(font_name, 11)
+        c.drawString(50, height - 195, f"• Взрывчатое вещество: {name}")
+        c.drawString(50, height - 210, f"• Масса заряда: {mass} кг")
+        c.drawString(50, height - 225, f"• Плотность заряда: {rho:.2f} г/см³")
+
+        # Блок 2
+        c.setFont(font_name, 12)
+        c.drawString(40, height - 265, "2. РЕЗУЛЬТАТЫ РАСЧЕТА:")
+        c.setFont(font_name, 11)
+        c.drawString(50, height - 285, f"• Скорость детонации: {D:.2f} км/с")
+        c.drawString(50, height - 300, f"• Давление Чепмена - Жуге: {P:.0f} кбар")
+        c.drawString(50, height - 315, f"• Тротиловый эквивалент: {q:.1f} кг")
+
+        # Блок 3 (Главный результат - в рамке)
+        c.setStrokeColorRGB(0.64, 0.0, 0.02)  # Фирменный красный
+        c.setLineWidth(1.5)
+        c.rect(40, height - 360, 510, 30, fill=0, stroke=1)
+        c.setFont(font_name, 12)
+        c.drawString(50, height - 350, f"Избыточное давление на R = {R:.0f} м: {dp_at_R:.1f} кПа")
+
+        # --- 5. ГРАФИК ---
+        c.setFillColorRGB(0, 0, 0)
+        c.setFont(font_name, 12)
+        c.drawString(40, height - 400, "3. ГРАФИЧЕСКАЯ ЗАВИСИМОСТЬ:")
+        # Размещаем график (ширина 500, высота 280, центрируем по ширине A4)
+        c.drawImage(ImageReader(img_buf), 45, height - 680, width=500, height=280)
+
+        # --- 6. ПОДВАЛ ---
+        # Рисуем серую линию над подвалом
+        c.setStrokeColorRGB(0.8, 0.8, 0.8)
+        c.line(40, 60, width - 40, 60)
+
+        c.setFont(font_name, 9)
+        c.setFillColorRGB(0.5, 0.5, 0.5)
+        c.drawString(40, 45, "Документ сформирован автоматически.")
+        c.drawString(40, 30, "DETO-CALC © 2026. Все расчеты носят оценочный характер.")
+        c.drawRightString(width - 40, 45, "Инженерный калькулятор физики взрыва")
+        c.drawRightString(width - 40, 30, "deto-calc.streamlit.app")
+
+        c.save()
+
+        st.download_button(label="Скачать отчет", data=buf.getvalue(), file_name="deto-calc-report.pdf",
+                           mime="application/pdf")
+else:
+    st.warning("🔒 Экспорт в PDF доступен только в Pro-версии. Оформите подписку за 990 ₽/мес.")
+    if st.button("Оформить Pro"):
+        st.session_state.show_pricing = True
 
     st.markdown('</div>', unsafe_allow_html=True)  # Закрываем отступы
 # --- ПОДВАЛ САЙТА ---
@@ -307,3 +336,34 @@ st.markdown("""
         Программа не является конструкторской документацией и носит оценочный характер.</p>
     </div>
 """, unsafe_allow_html=True)
+
+
+# --- МОДАЛЬНОЕ ОКНО С ТАРИФАМИ ---
+@st.dialog("Тарифы DETO-CALC")
+def show_pricing_modal():
+    st.markdown("Выберите подходящий тариф для ваших задач.")
+
+    col1, col2 = st.columns(2)
+    with col1:
+        st.markdown("### Free")
+        st.markdown("**0 ₽**")
+        st.caption("Базовые функции:\n- Тротил и Гексоген\n- Графики\n- Без PDF")
+        if st.button("Текущий тариф", disabled=True, use_container_width=True):
+            pass
+
+    with col2:
+        st.markdown("### Pro")
+        st.markdown("**990 ₽ / мес**")
+        st.caption("Полный доступ:\n- Все ВВ\n- Экспорт PDF\n- Расширенные графики")
+
+        if st.button("Оформить Pro", type="primary", use_container_width=True):
+            # ДЕМО-АКТИВАЦИЯ (в будущем здесь будет интеграция с ЮKassa)
+            st.session_state.is_pro = True
+            st.session_state.show_pricing = False
+            st.rerun()  # Перезагружаем страницу, чтобы применились изменения
+
+
+# Вызов окна
+if st.session_state.get("show_pricing", False):
+    show_pricing_modal()
+    st.session_state.show_pricing = False
