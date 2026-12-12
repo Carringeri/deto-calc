@@ -173,23 +173,22 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# 2. Создаем кнопку (теперь она видимая, но маленькая)
 st.markdown("""
     <style>
-    /* Стили для маленькой кнопки в углу */
+    /* Стили для видимой кнопки в углу */
     div.stButton > button[key="secret_btn"] {
         position: fixed;
         bottom: 20px;
         left: 20px;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%; /* Делаем круглой */
-        background-color: #a30106; /* Ваш фирменный красный */
-        color: white;
-        font-size: 14px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #a30106; 
+        color: white !important;
+        font-size: 20px;
         font-weight: bold;
         border: none;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
         z-index: 9999;
         padding: 0;
         display: flex;
@@ -198,7 +197,7 @@ st.markdown("""
         transition: all 0.3s;
     }
     div.stButton > button[key="secret_btn"]:hover {
-        transform: scale(1.1); /* Увеличивается при наведении */
+        transform: scale(1.1);
         background-color: #7d0105;
     }
     </style>
