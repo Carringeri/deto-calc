@@ -66,6 +66,47 @@ st.markdown("""
     }
     div.stButton > button:hover { background-color: #7d0105 !important; color: white !important; box-shadow: 0 8px 15px rgba(163, 1, 6, 0.3) !important; }
     div.stDownloadButton > button:hover { background-color: #4B5563 !important; color: white !important; box-shadow: 0 8px 15px rgba(0,0,0,0.2) !important; }
+        /* --- СТИЛИ ДЛЯ АНИМИРОВАННОГО ПЕРЕКЛЮЧАТЕЛЯ --- */
+    /* Скрываем стандартные кружочки radio button */
+    div[role="radiogroup"] {
+        flex-direction: row;
+        background-color: #E2E8F0; /* Серый фон для всей капсулы */
+        border-radius: 50px;
+        padding: 4px;
+        display: inline-flex;
+        border: 1px solid #CBD5E1;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    /* Скрываем сами точки */
+    div[role="radiogroup"] label > div:first-child {
+        display: none !important;
+    }
+
+    /* Стили для текста внутри переключателя */
+    div[role="radiogroup"] label {
+        position: relative;
+        z-index: 2;
+        padding: 8px 20px !important;
+        margin: 0 !important;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: #64748B;
+        font-weight: 600;
+    }
+
+    /* Цвет текста при наведении */
+    div[role="radiogroup"] label:hover {
+        color: #0F172A;
+    }
+
+    /* Анимация активного текста */
+    div[role="radiogroup"] label[data-checked="true"] {
+        color: #FFFFFF !important; /* Белый текст на красном фоне */
+        background-color: #a30106 !important; /* Ваш фирменный красный */
+        box-shadow: 0 2px 4px rgba(163, 1, 6, 0.3);
+    }
     </style>
 """, unsafe_allow_html=True)
 
@@ -85,7 +126,13 @@ if 'is_pro' not in st.session_state:
 col_space, col_toggle = st.columns([8, 4])
 with col_toggle:
     # Переключатель режимов
-    mode = st.radio("Текущий тариф:", ["Free", "Pro"], horizontal=True, label_visibility="collapsed")
+    mode = st.radio(
+        "Текущий тариф:",
+        ["Free", "Pro"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="subscription_mode"
+    )
     st.session_state.is_pro = (mode == "Pro")
 
 # Если выбран Pro, показываем зеленую плашку, иначе серую
