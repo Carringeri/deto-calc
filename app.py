@@ -43,13 +43,13 @@ st.markdown("""
 
     /* Стили для карточек (анимация) */
     .metric-card {
-        background-color: rgba(128, 128, 128, 0.05);
+        background-color: #FFFFFF; /* Делаем белый фон, как у графика */
         padding: 15px;
         border-radius: 8px;
-        border: 1px solid rgba(128, 128, 128, 0.2);
-        border-left: 4px solid #a30106;
+        border: 1px solid #E2E8F0; /* Такая же серая рамка */
+        border-left: 4px solid #a30106; /* Красная полоса */
         color: inherit;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02); /* Легкая тень */
         transition: all 0.3s ease !important;
     }
     .metric-card:hover {
