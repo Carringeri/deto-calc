@@ -640,35 +640,34 @@ if st.session_state.get("show_pricing", False):
 
 
 
-# --- СЕКРЕТНАЯ КНОПКА И ОКНО С КАРТИНКОЙ ---
+# --- СЕКРЕТНАЯ КНОПКА ---
 
-# 1. Создаем функцию для модального окна с картинкой
-@st.dialog(" ") # Оставляем заголовок пустым для красоты
+# Создаем функцию для окна с картинкой
+@st.dialog(" ")
 def show_secret_image():
-    # Проверяем, есть ли файл, чтобы не было ошибки
     if os.path.exists("secret.png"):
         st.image("secret.png", use_container_width=True)
     else:
-        st.error("Картинка secret.png не найдена в папке проекта!")
+        st.error("Картинка secret.png не найдена!")
 
-# 2. Создаем невидимую кнопку
-# Используем CSS, чтобы сделать её прозрачной и положить в левый нижний угол
+# Делаем колонки, чтобы прижать кнопку вправо
+col1, col2, col3 = st.columns([8, 1, 1])
+
+with col3:
+    # Делаем кнопку красной и заметной
+    if st.button("👀", help="Секрет", key="secret_btn_visible"):
+        show_secret_image()
+
+# Применяем стили только к этой кнопке
 st.markdown("""
     <style>
-    /* Стили для невидимой кнопки */
-    div.stButton > button[key="secret_btn"] {
-        position: fixed;
-        bottom: 10px;
-        left: 10px;
-        width: 50px;
-        height: 50px;
-        opacity: 0; /* Полная прозрачность */
-        z-index: 9999;
-        cursor: default;
+    /* Находим кнопку по ключу и делаем её красивой */
+    button[kind="secondary"][data-testid="baseButton-secondary"] {
+        border-radius: 50% !important;
+        background-color: #a30106 !important;
+        color: white !important;
+        border: none !important;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
     }
     </style>
 """, unsafe_allow_html=True)
-
-# Выводим кнопку (текст не важен, так как она прозрачная)
-if st.button("Секрет", key="secret_btn"):
-    show_secret_image()
