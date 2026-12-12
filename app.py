@@ -636,38 +636,3 @@ def show_pricing_modal():
         st.rerun()  # Обновляем страницу
 if st.session_state.get("show_pricing", False):
     show_pricing_modal()
-
-
-
-
-# --- СЕКРЕТНАЯ КНОПКА ---
-
-# Создаем функцию для окна с картинкой
-@st.dialog(" ")
-def show_secret_image():
-    if os.path.exists("secret.png"):
-        st.image("secret.png", use_container_width=True)
-    else:
-        st.error("Картинка secret.png не найдена!")
-
-# Делаем колонки, чтобы прижать кнопку вправо
-col1, col2, col3 = st.columns([8, 1, 1])
-
-with col3:
-    # Делаем кнопку красной и заметной
-    if st.button("👀", help="Секрет", key="secret_btn_visible"):
-        show_secret_image()
-
-# Применяем стили только к этой кнопке
-st.markdown("""
-    <style>
-    /* Находим кнопку по ключу и делаем её красивой */
-    button[kind="secondary"][data-testid="baseButton-secondary"] {
-        border-radius: 50% !important;
-        background-color: #a30106 !important;
-        color: white !important;
-        border: none !important;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
-    }
-    </style>
-""", unsafe_allow_html=True)
