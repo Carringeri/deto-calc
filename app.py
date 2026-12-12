@@ -177,7 +177,7 @@ header_html = f"""
 
     <div class="custom-header">
         <div class="header-left">
-            {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
+            {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC"}
         </div>
         <div class="header-right">
             <span class="header-text">Инженерный калькулятор</span>
