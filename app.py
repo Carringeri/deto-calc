@@ -133,41 +133,39 @@ header_html = f"""
         width: 100vw; position: relative; left: 50%; right: 50%;
         margin-left: -50vw; margin-right: -50vw; box-sizing: border-box;
         border-bottom: 1px solid #E2E8F0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-        margin-bottom: 10px;
+        margin-bottom: 20px;
     }}
     .header-left {{ display: flex; align-items: center; gap: 15px; }}
     .logo-img {{ height: 45px; object-fit: contain; max-width: 100%; }}
     .logo-placeholder {{ height: 45px; width: 45px; border-radius: 8px; background-color: #0F172A; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }}
 
-    /* Стили для переключателя, который мы нарисуем в Streamlit */
-    div[data-testid="stRadio"] > div {{
-        flex-direction: row;
-        background-color: #F1F5F9;
-        border-radius: 50px;
-        padding: 3px;
-        border: 1px solid #E2E8F0;
+    .header-right {{ display: flex; align-items: center; gap: 20px; }}
+    .header-text {{ color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }}
+    .pro-btn {{
+        background-color: #a30106; color: white; padding: 8px 16px; 
+        border-radius: 50px; text-decoration: none; font-size: 13px; 
+        font-weight: bold; box-shadow: 0 2px 4px rgba(163,1,6,0.2);
+        transition: all 0.3s ease;
     }}
-    div[data-testid="stRadio"] label {{
-        padding: 5px 15px !important;
-        border-radius: 50px !important;
-        cursor: pointer;
-    }}
-    div[data-testid="stRadio"] label[data-checked="true"] {{
-        background-color: #a30106 !important;
-        color: white !important;
-    }}
-    div[data-testid="stRadio"] label > div:first-child {{ display: none !important; }}
+    .pro-btn:hover {{ background-color: #7d0105; color: white; }}
     </style>
 
-            <div class="header-right" style="display: flex; align-items: center; gap: 20px;">
-            <span style="color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Инженерный калькулятор</span>
-            
-            <!-- Кнопка Pro (Показывается только если не куплен Pro) -->
-            {"" if st.session_state.is_pro else "<a href='?show_pricing=true' target='_self' style='background-color: #a30106; color: white; padding: 8px 16px; border-radius: 50px; text-decoration: none; font-size: 13px; font-weight: bold; box-shadow: 0 2px 4px rgba(163,1,6,0.2);'>Перейти на Pro (990 ₽/мес)</a>"}
+    <div class="custom-header">
+        <div class="header-left">
+            {f"<img src='data:image/png;base64,{logo_b64}' class='logo-img'>" if logo_b64 else "<div class='logo-placeholder'>DC</div>"}
+        </div>
+        <div class="header-right">
+            <span class="header-text">Инженерный калькулятор</span>
+            {"" if st.session_state.is_pro else "<a href='?show_pricing=true' target='_self' class='pro-btn'>Перейти на Pro (990 ₽/мес)</a>"}
         </div>
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
+
+# --- ЛОВИМ НАЖАТИЕ НА КНОПКУ В ШАПКЕ ---
+if "show_pricing" in st.query_params:
+    st.session_state.show_pricing = True
+    st.query_params.clear()  # Очищаем ссылку, чтобы окно не висело
 
 # Небольшой отступ перед контентом
 st.markdown("<br>", unsafe_allow_html=True)
