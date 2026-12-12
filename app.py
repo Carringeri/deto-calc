@@ -654,20 +654,20 @@ def show_secret_image():
 col1, col2, col3 = st.columns([8, 1, 1])
 
 with col3:
-    # Текст кнопки оставляем, но она будет прозрачной
-    if st.button("Секрет", key="secret_btn_visible"):
+    # Делаем кнопку красной и заметной
+    if st.button("👀", help="Секрет", key="secret_btn_visible"):
         show_secret_image()
 
 # Применяем стили только к этой кнопке
 st.markdown("""
     <style>
-    /* Находим кнопку и делаем её полностью прозрачной */
-    button[data-testid="baseButton-secondary"] {
-        opacity: 0 !important;      /* Полная прозрачность */
-        border: none !important;    /* Убираем рамки */
-        background-color: transparent !important;
-        box-shadow: none !important;
-        cursor: default !important; /* Убираем курсор-руку (по желанию) */
+    /* Находим кнопку по ключу и делаем её красивой */
+    button[kind="secondary"][data-testid="baseButton-secondary"] {
+        border-radius: 50% !important;
+        background-color: #a30106 !important;
+        color: white !important;
+        border: none !important;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2) !important;
     }
     </style>
 """, unsafe_allow_html=True)
