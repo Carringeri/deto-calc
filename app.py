@@ -335,26 +335,28 @@ fig.update_layout(
     xaxis_title="Расстояние, м",
     yaxis_title="Избыточное давление, кПа",
     margin=dict(l=20, r=20, t=50, b=20),
-    height=400, # Фиксируем высоту
-    paper_bgcolor='rgba(0,0,0,0)',
-    plot_bgcolor='rgba(0,0,0,0)'
+    height=400,
+    paper_bgcolor='#F8FAFC', # Фон графика теперь совпадает с фоном карточки
+    plot_bgcolor='#F8FAFC',
+    # --- ОТКЛЮЧАЕМ ПРАВУЮ ОСЬ, ЧТОБЫ УБРАТЬ СКРОЛЛ ---
+    yaxis2=dict(overlaying='y', side='right', showgrid=False, zeroline=False, visible=False)
 )
 
 fig.update_yaxes(dtick=1, tickfont=dict(size=13), showgrid=True, gridcolor='#E2E8F0')
 fig.update_xaxes(tickfont=dict(size=13), gridcolor='#E2E8F0')
 fig.update_traces(line_color='#a30106', line_width=3)
 
-# --- МАГИЯ CSS (БЕЗ PADDING) ---
+# --- СТИЛИЗАЦИЯ (БЕЗ PADDING И СКРОЛЛА) ---
 st.markdown("""
     <style>
     div[data-testid="stPlotlyChart"] {
         background-color: #F8FAFC;
         border-radius: 8px;
         border: 1px solid #E2E8F0;
-        border-left: 4px solid #a30106;
+        border-left: 4px solid #a30106; /* Красная полоса слева */
         box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        /* Убрали padding, чтобы не было скролла */
         margin-bottom: 20px;
+        overflow: hidden; /* ПРИНУДИТЕЛЬНО СКРЫВАЕМ ЛЮБОЙ СКРОЛЛ */
     }
     </style>
 """, unsafe_allow_html=True)
