@@ -22,6 +22,10 @@ st.set_page_config(page_title="DETO-CALC", page_icon="💥", layout="wide", init
 # --- ГЛОБАЛЬНЫЕ СТИЛИ (CSS) ---
 st.markdown("""
     <style>
+        /* Скрываем нативную кнопку, которая открывает окно */
+    div.stButton > button[kind="secondary"] {
+        display: none !important;
+    }
     /* Убираем верхнюю панель Streamlit */
     header[data-testid="stHeader"] { display: none !important; }
 
@@ -179,15 +183,41 @@ header_html = f"""
     </div>
 """
 st.markdown(header_html, unsafe_allow_html=True)
+import streamlit.components.v1 as components
 
-# --- КНОПКА PRO (НАТИВНАЯ) ---
-if not st.session_state.is_pro:
-    # Делаем колонки: пустое место слева, кнопка справа
-    col_empty, col_btn = st.columns([8, 2])
-    with col_btn:
-        # Эта кнопка откроет окно без перезагрузки страницы
-        if st.button("Перейти на Pro (990 ₽/мес)", key="header_pro_btn"):
-            st.session_state.show_pricing = True
+# --- НЕВИДИМЫЙ МОСТ ДЛЯ КНОПКИ В ШАПКЕ ---
+components.html(
+    """
+    <script>
+    // Находим нашу кнопку в шапке
+    const proBtn = window.parent.document.getElementById('pro-btn-link');
+
+    if (proBtn) {
+        proBtn.addEventListener('click', function(e) {
+            e.preventDefault(); // Отменяем перезагрузку страницы
+
+            // Находим скрытое поле Streamlit и "нажимаем" на него
+            const hiddenBtn = window.parent.document.querySelector('button[kind="secondary"]');
+            if (hiddenBtn) {
+                hiddenBtn.click();
+            }
+        });
+    }
+    </script>
+    """,
+    height=0,
+    width=0,
+)
+
+# Скрытая кнопка Streamlit, которая реально открывает окно
+if st.button("Открыть тарифы", key="hidden_pricing_btn"):
+    st.session_state.show_pricing = True
+    st.rerun()
+
+# Вызов окна
+if st.session_state.get("show_pricing", False):
+    show_pricing_modal()
+    st.session_state.show_pricing = False
 
 # --- ВЫЗОВ ОКНА С ТАРИФАМИ ---
 if st.session_state.get("show_pricing", False):
