@@ -166,6 +166,10 @@ with col2:
     rho = st.slider("Плотность заряда, г/см³", 0.8, float(row["rho_max"]), float(row["rho_max"]))
     R = st.slider("Расстояние от центра, м", 1.0, 200.0, 20.0, step=1.0)
 
+D, P = kamlet_jacobs(rho, row["Q_cal_g"], row["N"], row["M"])
+q = tnt_equivalent(mass, row["Q_cal_g"])
+dp_at_R = sadovsky_dp_kpa(R, q)
+
 st.markdown("<br>", unsafe_allow_html=True)
 st.markdown("#### Результаты расчета")
 res_col1, res_col2, res_col3, res_col4 = st.columns(4)
