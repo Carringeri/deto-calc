@@ -177,30 +177,32 @@ header_html = """
     .header-right { display: flex; align-items: center; gap: 20px; }
     .header-text { color: #64748B; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
 
-        .pro-btn {
+    .pro-btn {
         background-color: #a30106; 
         color: white !important; 
         text-decoration: none !important;
         padding: 8px 16px; 
-        border-radius: 50px !important; /* Жестко задаем скругление */
+        border-radius: 50px !important; 
         font-size: 13px; 
         font-weight: bold; 
         box-shadow: 0 2px 4px rgba(163,1,6,0.2); 
-        transition: all 0.3s ease; 
+        transition: all 0.3s ease; /* Плавность анимации */
         display: inline-block;
         white-space: nowrap;
-        border: none !important; /* Убираем рамку при нажатии */
-        outline: none !important; /* Убираем обводку при фокусе */
+        border: none !important; 
+        outline: none !important; 
     }
     
-    /* Фиксируем вид при наведении и нажатии */
+    /* Эффект при наведении */
     .pro-btn:hover, .pro-btn:active, .pro-btn:focus {
         background-color: #7d0105; 
         color: white !important;
-        border-radius: 50px !important; /* Дублируем скругление для всех состояний */
         text-decoration: none !important;
+        border-radius: 50px !important; 
         border: none !important;
         outline: none !important;
+        transform: translateY(-3px) !important; /* Поднимаем кнопку вверх на 3 пикселя */
+        box-shadow: 0 6px 12px rgba(163, 1, 6, 0.3) !important; /* Усиливаем тень для объема */
     }
     .pro-btn:hover { background-color: #7d0105; }
     .pro-badge {
