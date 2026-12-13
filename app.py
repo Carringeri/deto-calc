@@ -219,7 +219,7 @@ else:
 if st.session_state.is_pro:
     btn_html = "<span class='pro-badge'>PRO</span>"
 else:
-    btn_html = "<a id='pro-btn-link' href='#' class='pro-btn'>Перейти на Pro (990 ₽/мес)</a>"
+    btn_html = "<a id='pro-btn-link' href='#' class='pro-btn'>Перейти на Pro (399 ₽/мес)</a>"
 
 # Собираем финальный HTML без f-строки, чтобы избежать ошибок со скобками
 header_html = """
@@ -601,7 +601,7 @@ if st.session_state.is_pro:
 
 else:
     # В Free-версии показываем предупреждение
-    st.warning("🔒 Экспорт в PDF доступен только в Pro-версии. Оформите подписку за 990 ₽/мес.")
+    st.warning("🔒 Экспорт в PDF доступен только в Pro-версии. Оформите подписку за 399 ₽/мес.")
 
 
 # --- ПОДВАЛ САЙТА ---
@@ -617,7 +617,7 @@ st.markdown("""
 # --- МОДАЛЬНОЕ ОКНО С ТАРИФАМИ ---
 @st.dialog("Подписка DETO-CALC Pro")
 def show_pricing_modal():
-    st.markdown("### 990 ₽ / мес")
+    st.markdown("### 399 ₽ / мес")
     st.caption("Полный доступ ко всем возможностям инженерного калькулятора:")
 
     # Красивые галочки для преимуществ
